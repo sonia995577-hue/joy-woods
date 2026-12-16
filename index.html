@@ -10,9 +10,9 @@
   <meta name="apple-mobile-web-app-title" content="Joy Woods" />
   <meta name="theme-color" content="#FFFFFF" />
   <title>Joy Woods · 周末木屋伴侣</title>
-  <link rel="manifest" href="manifest.webmanifest?v=v2" />
-  <link rel="apple-touch-icon" sizes="180x180" href="art/apple-touch-icon.png?v=v2" />
-  <link rel="icon" type="image/png" sizes="192x192" href="art/icon-192.png?v=v2" />
+  <link rel="manifest" href="manifest.webmanifest?v=v3" />
+  <link rel="apple-touch-icon" sizes="180x180" href="art/apple-touch-icon.png?v=v3" />
+  <link rel="icon" type="image/png" sizes="192x192" href="art/icon-192.png?v=v3" />
   <link rel="stylesheet" href="lib/leaflet.css" />
   <style>
     :root {
@@ -662,13 +662,13 @@
         <div class="offline-banner" role="status">已进入离线模式 · 行程、毛毡地图与入住指南照常可用</div>
 
         <div class="hero-wrap">
-          <img class="hero-img" src="art/hero_diorama.webp?v=v2" alt="Joy Woods 红木林木屋与海岸微缩毛毡模型" />
+          <img class="hero-img" src="art/hero_diorama.webp?v=v3" alt="Joy Woods 红木林木屋与海岸微缩毛毡模型" />
         </div>
 
         <div class="spine-list" id="dayCards"></div>
 
         <div class="home-note">
-          <strong>这趟核心节奏：多留时间给木屋本身。</strong> 点开周六卡片可一键切 4 套轻出门方案（全都保底留出 3.5~5 小时白天光线在木屋晒天窗画色粉）；点底部中间粉色按钮可浏览全部 17 组实拍并加进某一天。
+          <strong>这趟核心节奏：10 点睡到自然醒，11 点才出门，多留时间给木屋。</strong> 点开周六可切 4 套宅屋方案（只有周日因 10:00 固定退房需要 09:00 设闹钟）。
         </div>
       </div>
 
@@ -734,7 +734,7 @@
 
     <div class="map-stage" id="mapStage">
       <div class="map-world" id="mapWorld">
-        <img src="art/map_sonoma.webp?v=v2" alt="Sonoma 与北湾海岸红木林毛毡地图" />
+        <img src="art/map_sonoma.webp?v=v3" alt="Sonoma 与北湾海岸红木林毛毡地图" />
         <svg class="map-svg" id="mapSvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
       </div>
       <div class="map-pins" id="mapPins"></div>
@@ -806,13 +806,13 @@
         label: "最宅 · 门口 8 分",
         title: "红木林 · 宅屋画画",
         driveSummary: "约 25 分",
-        cabinHours: "今日留给木屋白天 5.0 小时",
+        cabinHours: "11:00 后宅屋白天 4.5 小时",
         stops: [
-          { time: "09:30", title: "Wild Flour 买面包", tag: "约 8 分", spotId: "occidental_village", thumb: "./joy_woods_spots_assets/occ_wf_oven.jpg", note: "周二 12/22 开始冬休，这周末照常开。买热柴火酸面包带回木屋当早午餐。" },
-          { time: "10:15", title: "Grove of Old Trees", tag: "约 6 分", spotId: "occidental_village", thumb: "./joy_woods_spots_assets/occ_grove_1.jpg", note: "人少安静的老红木平缓步道（车位极少且禁路边停），顺便找画画灵感。" },
-          { time: "11:00", title: "宅木屋晒天窗 · 画色粉", tag: "核心 5 小时", cabin: true, spotId: "joy_woods", note: "把周六晴天最好的一整段光线留给木屋本身：冲茶喝咖啡、画色粉、聊天放空。" },
-          { time: "16:00", title: "Occidental 艺术展廊", tag: "可选", spotId: "occidental_village", noThumb: true, note: "距木屋约 5 分钟，周末 11:00~16:00 免费看展（想逛的话 15:00 左右去），不想出门就继续赖在木屋玩桌游。" },
-          { time: "18:00", title: "Hazel 晚餐或买回木屋吃", tag: "约 5 分", spotId: "occidental_village", thumb: "./joy_woods_spots_assets/occ_hazel_int.jpg", note: "Hazel 17:00~21:00 建议 Tock 订位（烤孢子甘蓝记得备注去蛋）。" }
+          { time: "10:00", title: "自然醒 · 屋里吃早饭", tag: "不用见人", cabin: true, spotId: "joy_woods", note: "穿睡衣吃周五买好的早餐、喝咖啡慢慢洗漱，10:30~11:00 再出门。" },
+          { time: "11:00", title: "Wild Flour 买面包", tag: "约 8 分", spotId: "occidental_village", thumb: "./joy_woods_spots_assets/occ_wf_oven.jpg", note: "开到 18:00（12/22 起冬休，这周末照常开）。买热柴火酸面包带回木屋，偏好现金。" },
+          { time: "11:30", title: "Grove of Old Trees（可选）", tag: "约 6 分", spotId: "occidental_village", thumb: "./joy_woods_spots_assets/occ_grove_1.jpg", note: "人少安静的老红木平缓步道（车位极少且禁路边停）；不想走直接买完面包回木屋。" },
+          { time: "12:15", title: "宅木屋晒天窗 · 画色粉", tag: "核心 4.5 小时", cabin: true, spotId: "joy_woods", note: "把周六晴天最舒服的一整段午后光线留给木屋本身：吃面包喝茶、画色粉、聊天放空到 16:53 日落。" },
+          { time: "17:30", title: "Hazel 晚餐或买回木屋", tag: "约 5 分", spotId: "occidental_village", thumb: "./joy_woods_spots_assets/occ_hazel_int.jpg", note: "Hazel 17:00~21:00 建议 Tock 订位（烤孢子甘蓝记得备注去蛋）；也可在屋里吃继续桌游。" }
         ]
       },
       spa: {
@@ -820,12 +820,13 @@
         label: "酵素浴 · 8 分",
         title: "宅屋 · 日式酵素浴",
         driveSummary: "约 30 分",
-        cabinHours: "今日留给木屋白天 3.5 小时",
+        cabinHours: "11:00 后宅屋白天 3.0 小时",
         stops: [
-          { time: "09:30", title: "Wild Flour Bread 买早午餐", tag: "约 8 分", spotId: "occidental_village", thumb: "./joy_woods_spots_assets/occ_wf_oven.jpg", note: "早点去排队少，顺路买回木屋慢慢吃。" },
-          { time: "10:15", title: "木屋晒天窗 · 画色粉", tag: "核心 3.5 小时", cabin: true, spotId: "joy_woods", note: "趁上午采光舒服，4 人画完画再去泡汤。" },
-          { time: "14:00", title: "Osmosis 日式雪松酵素浴", tag: "需立刻电话约", hard: true, spotId: "osmosis", note: "54~66°C 埋浴 20 分钟 + 枯山水庭院喝茶。周六 $130，须填表或致电预约。" },
-          { time: "16:30", title: "回木屋休息 · 晚餐桌游", tag: "8 分钟回程", cabin: true, spotId: "joy_woods", note: "顺路在 Altamont 买烤鸡沙拉，或晚上去镇上 Hazel 吃。" }
+          { time: "10:00", title: "自然醒 · 慢慢洗漱", tag: "不用见人", cabin: true, spotId: "joy_woods", note: "在屋里吃周五备好的简单早餐，约 11:00 出门。" },
+          { time: "11:00", title: "Wild Flour 买早午餐", tag: "约 8 分", spotId: "occidental_village", thumb: "./joy_woods_spots_assets/occ_wf_oven.jpg", note: "买热面包带回木屋当早午餐（开到 18:00，不急）。" },
+          { time: "11:30", title: "木屋晒天窗 · 画色粉", tag: "核心 3 小时", cabin: true, spotId: "joy_woods", note: "趁午间采光好，4 人画完画再去泡汤。" },
+          { time: "14:45", title: "Osmosis 日式雪松酵素浴", tag: "需立刻电话约", hard: true, spotId: "osmosis", note: "54~66°C 埋浴 20 分钟 + 枯山水庭院喝茶。开到 21:00，周六 $130，须填表或致电预约。" },
+          { time: "17:00", title: "回木屋休息 · 晚餐桌游", tag: "8 分钟回程", cabin: true, spotId: "joy_woods", note: "顺路在 Altamont 买烤鸡沙拉（19:30 关），或晚上去镇上 Hazel 吃。" }
         ]
       },
       redwood: {
@@ -833,12 +834,13 @@
         label: "红木 + Lodge · 20 分",
         title: "红木林 · 午后回屋画画",
         driveSummary: "约 50 分",
-        cabinHours: "今日留给木屋白天 4.5 小时",
+        cabinHours: "11:00 后宅屋白天 3.5 小时",
         stops: [
-          { time: "09:30", title: "Armstrong 红木森林", tag: "约 25 分钟", spotId: "armstrong", note: "走平缓 Pioneer Trail 约 1 小时，车进 $10 或园外免费走入，严禁采蘑菇。" },
-          { time: "11:00", title: "Dawn Ranch 咖啡或 Brunch", tag: "约 5 分钟", spotId: "dawnranch", note: "颜值极高的红木边高颜值餐厅；出发前致电 (707) 869-2023 确认当周 Brunch。" },
-          { time: "13:00", title: "回木屋晒天窗 · 画色粉", tag: "核心 4.5 小时", cabin: true, spotId: "joy_woods", note: "整个下午完全留给木屋，喝茶、画色粉、听歌放空。" },
-          { time: "18:00", title: "木屋晚餐或 Sonoma Pizza", tag: "顺路 12 分钟", spotId: "dawnranch", note: "Forestville 的 Sonoma Pizza Co. 每日 11:00~20:00（厨房约 19:45 截单）。" }
+          { time: "10:00", title: "自然醒 · 准时出门", tag: "11:00 出发", cabin: true, spotId: "joy_woods", note: "若想赶 Dawn Ranch Brunch（12:00 截单），11:00 需直奔那里；不想赶可直接跳去红木林。" },
+          { time: "11:20", title: "Dawn Ranch 咖啡或 Brunch", tag: "12:00 截单", hard: true, spotId: "dawnranch", note: "先吃再逛避免错过 Brunch；出发前致电 (707) 869-2023 确认当周开放。不想赶就改去 Sonoma Pizza。" },
+          { time: "12:30", title: "Armstrong 红木森林", tag: "约 5 分", spotId: "armstrong", note: "走平缓 Pioneer Trail 约 45~60 分钟，车进 $10 或园外免费走入，严禁采蘑菇。" },
+          { time: "13:45", title: "回木屋晒天窗 · 画色粉", tag: "核心 3.5 小时", cabin: true, spotId: "joy_woods", note: "把整个下午留给木屋，喝茶、画色粉、听歌到日落。" },
+          { time: "18:00", title: "Sonoma Pizza 或 Hazel", tag: "顺路 12 分", spotId: "dawnranch", noThumb: true, note: "Forestville 的 Sonoma Pizza Co. 每日 11:00~20:00（厨房约 19:45 截单）。" }
         ]
       },
       coast: {
@@ -846,12 +848,13 @@
         label: "宅屋 + 看海 · 27 分",
         title: "宅屋 · 下午海边日落",
         driveSummary: "约 1 小时",
-        cabinHours: "今日留给木屋白天 4.0 小时",
+        cabinHours: "11:00 后宅屋白天 3.0 小时",
         stops: [
-          { time: "09:30", title: "Wild Flour Bread 买面包", tag: "约 8 分", spotId: "occidental_village", thumb: "./joy_woods_spots_assets/occ_wf_oven.jpg", note: "带回木屋吃热乎早午餐。" },
-          { time: "10:15", title: "木屋晒天窗 · 画色粉", tag: "核心 4 小时", cabin: true, spotId: "joy_woods", note: "先充分享受木屋与好光线，下午再轻装出发看海。" },
-          { time: "14:45", title: "Bodega Head 悬崖看海落日", tag: "16:53 日落", hard: true, spotId: "bodega_bay", note: "免费停车，12 月起可远眺灰鲸；海风大记得带防风外套与围巾。" },
-          { time: "18:00", title: "Sebastopol 或 Hazel 晚餐", tag: "约 15~25 分钟", spotId: "sebastopol_food", note: "Khom Loi 建议 Resy 订位，或直接回 Occidental 吃 Hazel。" }
+          { time: "10:00", title: "自然醒 · 屋里吃早饭", tag: "不用见人", cabin: true, spotId: "joy_woods", note: "吃周五买好的早餐，10:30~11:00 洗漱完再动身。" },
+          { time: "11:00", title: "Wild Flour 买面包", tag: "约 8 分", spotId: "occidental_village", thumb: "./joy_woods_spots_assets/occ_wf_oven.jpg", note: "带回木屋当早午餐（想吃 Bodega 蟹肉包注意 11:00 后开始排队）。" },
+          { time: "11:30", title: "木屋晒天窗 · 画色粉", tag: "核心 3 小时", cabin: true, spotId: "joy_woods", note: "先充分享受木屋与好光线，下午再轻装出发看海。" },
+          { time: "15:00", title: "Bodega Head 悬崖看海落日", tag: "16:53 日落", hard: true, spotId: "bodega_bay", note: "免费停车，12 月起可远眺灰鲸；海风大记得带防风外套与围巾。" },
+          { time: "17:30", title: "Sebastopol 或 Hazel 晚餐", tag: "约 15~25 分", spotId: "sebastopol_food", note: "Khom Loi 建议 Resy 订位，或直接回 Occidental 吃 Hazel。" }
         ]
       }
     };
@@ -862,10 +865,11 @@
         label: "Sebastopol → Marin",
         driveSummary: "顺路返程",
         stops: [
+          { time: "09:00", title: "设闹钟起床收尾（唯一早起）", tag: "硬闹钟", hard: true, cabin: true, spotId: "joy_woods", note: "4 人共用卫生间，周六晚先把行李画具装好；周日直接素颜刷牙出门，到镇上喝咖啡再慢慢醒。" },
           { time: "10:00", title: "Joy Woods 固定退房", tag: "不可延迟", hard: true, cabin: true, spotId: "joy_woods", note: "启动洗碗机、垃圾扣紧放车道顶室外桶（防浣熊）、别拆床单。" },
-          { time: "10:15", title: "Sebastopol 书店与农夫市集", tag: "约 15 分", spotId: "sebastopol_town", thumb: "./joy_woods_xhs_assets/ov_bar2_n02_03.webp", note: "周日农夫市集 09:00~13:30，顺路喝杯咖啡逛 Copperfield's 书店。" },
-          { time: "11:00", title: "HEAD WEST 压轴市集", tag: "仅周日 12/20", hard: true, spotId: "sebastopol_town", thumb: "./joy_woods_spots_assets/barlow_2.jpg", note: "The Barlow 11:00~16:00，2026 年度压轴场，趁午后雨前逛最舒服。" },
-          { time: "12:15", title: "Sebastopol 午饭", tag: "同镇步行", spotId: "sebastopol_food", note: "Khom Loi（12:00 开）或 Sushi Koshō（周日照常开）；避开 Handline。" },
+          { time: "10:15", title: "Sebastopol 喝咖啡慢慢清醒", tag: "约 15 分", spotId: "sebastopol_town", thumb: "./joy_woods_spots_assets/retro_2.jpg", note: "Retrograde（07~16）或 Sarmentine（07:30~16）买咖啡面包，顺便逛 Copperfield's 书店。" },
+          { time: "11:00", title: "HEAD WEST 压轴市集", tag: "仅周日 12/20", hard: true, spotId: "sebastopol_town", thumb: "./joy_woods_spots_assets/barlow_2.jpg", note: "The Barlow 11:00~16:00，刚好大家彻底清醒，趁午后雨前逛最舒服。" },
+          { time: "12:30", title: "Sebastopol 午饭", tag: "同镇步行", spotId: "sebastopol_food", note: "Khom Loi（12:00 开）、Sushi Koshō 或 Ramen Gaijin（周日均开）；避开 Handline。" },
           { time: "14:30", title: "Marin Country Mart 收尾", tag: "US-101 必经", spotId: "marinmart", note: "小红书补搜避雷仍 8/8 好评！逛 Hero Shop / DÔEN / 吃生蚝，逛完直接回南湾。" }
         ]
       },
@@ -874,9 +878,10 @@
         label: "Sebastopol → Petaluma",
         driveSummary: "顺路 40 分钟",
         stops: [
+          { time: "09:00", title: "设闹钟起床收尾（唯一早起）", tag: "硬闹钟", hard: true, cabin: true, spotId: "joy_woods", note: "周六晚先把行李收好，周日素颜退房去镇上喝咖啡醒神。" },
           { time: "10:00", title: "Joy Woods 固定退房", tag: "不可延迟", hard: true, cabin: true, spotId: "joy_woods", note: "启动洗碗机、垃圾放车道顶室外桶、别拆床单。" },
-          { time: "10:30", title: "The Barlow · HEAD WEST 市集", tag: "约 15 分钟", spotId: "sebastopol_town", note: "11:00 开市，先喝咖啡逛书店再逛手作摊。" },
-          { time: "12:45", title: "Petaluma 复古古董小镇", tag: "约 25 分钟", spotId: "petaluma", note: "Della Fattoria 开到 14:00（注意避蛋）；注意 Table Culture Provisions 周日公休。" }
+          { time: "10:30", title: "The Barlow 喝咖啡 · 逛市集", tag: "约 15 分", spotId: "sebastopol_town", thumb: "./joy_woods_spots_assets/barlow_2.jpg", note: "10:30 先买咖啡慢慢醒，11:00 HEAD WEST 市集开市。" },
+          { time: "12:45", title: "Petaluma 复古古董小镇", tag: "约 25 分", spotId: "petaluma", note: "Della Fattoria 开到 14:00（注意避蛋）；注意 Table Culture Provisions 周日公休。" }
         ]
       }
     };
@@ -884,7 +889,7 @@
     const FRI_STOPS = [
       { time: "14:00", title: "南湾出发", tag: "约 2~2.5 小时", note: "周五下午易堵车，尽量赶在 16:53 日落前进山（记得先下好离线地图）。" },
       { time: "16:00", title: "镇上有网处截屏密码", tag: "必做", hard: true, spotId: "sebastopol_town", note: "门锁 4 位密码 16:00 才解锁，进了 Joy Rd 树林几乎无信号，务必先在 Sebastopol 或 Occidental 截屏。" },
-      { time: "16:15", title: "Altamont 杂货店补给", tag: "距木屋 4 分", spotId: "occidental_village", thumb: "./joy_woods_spots_assets/altamont_1.jpg", note: "Occidental 镇上，周五六 09:00~19:30，买烤鸡、沙拉、饮料和周六早餐最省事。" },
+      { time: "16:15", title: "Altamont 杂货店补给", tag: "距木屋 4 分", spotId: "occidental_village", thumb: "./joy_woods_spots_assets/altamont_1.jpg", note: "周五六 09:00~19:30。买烤鸡、沙拉、饮料，并顺手买周六早起穿睡衣就能吃的简单早餐和周日路上干粮。" },
       { time: "16:30", title: "入住 Joy Woods 木屋", tag: "16:00 起", cabin: true, spotId: "joy_woods", note: "打开楼梯旁北墙 Nest 暖气（建议 20~22°C）、趁天光分房，连 Wi-Fi 并开 Wi-Fi Calling。" },
       { time: "18:30", title: "木屋晚餐与桌游夜", tag: "宅屋开启", cabin: true, spotId: "joy_woods", note: "提醒：屋里壁炉、木炉与蜡烛全部禁用，别白买木柴和香薰蜡烛。" }
     ];
@@ -1013,13 +1018,13 @@
     }
 
     function getDayMeta(dayKey) {
-      if (dayKey === "fri") return { key: "fri", num: "DAY 1", date: "12/18 周五", place: "入住", title: "进山入住 · 暖气桌游", drive: "约 2~2.5h", wx: "4~15°C · 雨 5% · 16:53 落", icon: "art/ico_cabin.webp?v=v2", summary: "16:00 截密码 · 16:15 买烤鸡 · 16:30 入住", sub: "进 Joy Rd 前先在镇上截屏门锁码", cabinTag: "16:00 起宅屋" };
+      if (dayKey === "fri") return { key: "fri", num: "DAY 1", date: "12/18 周五", place: "入住", title: "进山入住 · 暖气桌游", drive: "约 2~2.5h", wx: "4~15°C · 雨 5% · 16:53 落", icon: "art/ico_cabin.webp?v=v3", summary: "16:00 截密码 · 16:15 买烤鸡 · 16:30 入住", sub: "进 Joy Rd 前先在镇上截屏门锁码", cabinTag: "16:00 起宅屋" };
       if (dayKey === "sat") {
         const p = SAT_PRESETS[state.satPreset] || SAT_PRESETS.cozy;
-        return { key: "sat", num: "DAY 2", date: "12/19 周六", place: "宅屋日", title: p.title, drive: p.driveSummary, wx: "7~16°C · 晴 · 雨 6%", icon: "art/ico_pastel.webp?v=v2", summary: p.stops.slice(0, 3).map(s => `${s.time} ${s.title.replace(" 买面包","").replace(" 买早午餐","")}`).join(" · "), sub: "点开可切 4 套宅屋节奏", cabinTag: p.cabinHours.replace("今日留给", ""), focus: true };
+        return { key: "sat", num: "DAY 2", date: "12/19 周六", place: "宅屋日", title: p.title, drive: p.driveSummary, wx: "7~16°C · 晴 · 雨 6%", icon: "art/ico_pastel.webp?v=v3", summary: "10:00 自然醒 · 11:00 出门 · 午后大块宅屋", sub: "点开可切 4 套宅屋节奏", cabinTag: p.cabinHours.replace("11:00 后", ""), focus: true };
       }
       const p = SUN_PRESETS[state.sunPreset] || SUN_PRESETS.marin;
-      return { key: "sun", num: "DAY 3", date: "12/20 周日", place: "回南湾", title: p.label, drive: p.driveSummary, wx: "4~16°C · 午后雨 35~40%", icon: "art/ico_market.webp?v=v2", summary: "10:00 退房 · 11:00 压轴市集 · 午后顺路返程", sub: "点开可切 Petaluma 复古小镇", cabinTag: "10:00 退房" };
+      return { key: "sun", num: "DAY 3", date: "12/20 周日", place: "回南湾", title: p.label, drive: p.driveSummary, wx: "4~16°C · 午后雨 35~40%", icon: "art/ico_market.webp?v=v3", summary: "09:00 闹钟 · 10:00 素颜退房 · 11:00 市集", sub: "10:00 不可延迟，周六晚先收行李", cabinTag: "10:00 退房" };
     }
 
     // ==================== RENDER: TRIPS ====================
@@ -2115,7 +2120,7 @@
     syncOnline();
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("sw.js?v=v2").catch(() => {});
+      navigator.serviceWorker.register("sw.js?v=v3").catch(() => {});
       navigator.serviceWorker.addEventListener("message", e => {
         if (!e.data) return;
         const bar = $("#pwaBar"), txt = $("#pwaTxt"), btn = $("#cacheBtn");
@@ -2141,7 +2146,7 @@
       else if (params.get("view") === "rank" || params.get("view") === "all") switchTab("explore");
     }
 
-    fetch("data/spots.json?v=v2")
+    fetch("data/spots.json?v=v3")
       .then(r => r.json())
       .then(data => {
         DATA = data;
