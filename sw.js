@@ -1,18 +1,18 @@
-/* Joy Woods Companion PWA Offline Service Worker (v5) */
-const CACHE_NAME = "joy-woods-pwa-v5";
+/* Joy Woods Companion PWA Offline Service Worker (v6) */
+const CACHE_NAME = "joy-woods-pwa-v6";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./manifest.webmanifest?v=v5",
-  "./data/spots.json?v=v5",
-  "./art/hero_diorama.webp?v=v5",
-  "./art/map_sonoma.webp?v=v5",
-  "./art/ico_cabin.webp?v=v5",
-  "./art/ico_pastel.webp?v=v5",
-  "./art/ico_market.webp?v=v5",
-  "./art/ico_coffee.png?v=v5",
-  "./art/apple-touch-icon.png?v=v5",
-  "./art/icon-192.png?v=v5",
+  "./manifest.webmanifest?v=v6",
+  "./data/spots.json?v=v6",
+  "./art/hero_diorama.webp?v=v6",
+  "./art/map_sonoma.webp?v=v6",
+  "./art/ico_cabin.webp?v=v6",
+  "./art/ico_pastel.webp?v=v6",
+  "./art/ico_market.webp?v=v6",
+  "./art/ico_coffee.png?v=v6",
+  "./art/apple-touch-icon.png?v=v6",
+  "./art/icon-192.png?v=v6",
   "./lib/leaflet.css",
   "./lib/leaflet.js"
 ];
