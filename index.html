@@ -10,9 +10,9 @@
   <meta name="apple-mobile-web-app-title" content="Joy Woods" />
   <meta name="theme-color" content="#FFFFFF" />
   <title>Joy Woods · 周末木屋伴侣</title>
-  <link rel="manifest" href="manifest.webmanifest?v=v1" />
-  <link rel="apple-touch-icon" sizes="180x180" href="art/apple-touch-icon.png?v=v1" />
-  <link rel="icon" type="image/png" sizes="192x192" href="art/icon-192.png?v=v1" />
+  <link rel="manifest" href="manifest.webmanifest?v=v2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="art/apple-touch-icon.png?v=v2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="art/icon-192.png?v=v2" />
   <link rel="stylesheet" href="lib/leaflet.css" />
   <style>
     :root {
@@ -306,6 +306,35 @@
     .mini-btn.maybe[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
     .mini-btn.skip[aria-pressed="true"] { background: var(--surface-2); color: var(--ink-3); }
     .mini-btn.detail { margin-left: auto; border-color: transparent; background: var(--surface-2); }
+
+    /* Compact individual restaurant / cafe cards */
+    .v-card {
+      background: #FFFFFF; border: 1px solid var(--line); border-radius: 18px;
+      padding: 12px 13px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
+    }
+    .v-card.is-warn { background: #FFFDFD; border-color: var(--accent-line); }
+    .v-top { display: flex; gap: 12px; align-items: flex-start; }
+    .v-thumb-btn {
+      width: 82px; height: 82px; border-radius: 14px; overflow: hidden; flex-shrink: 0;
+      padding: 0; border: 0; background: var(--surface-2); cursor: pointer;
+    }
+    .v-thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .v-info { flex: 1; min-width: 0; }
+    .v-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+    .v-name-btn {
+      border: 0; background: transparent; padding: 0; text-align: left; cursor: pointer;
+      font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.28;
+    }
+    .v-drive { font-size: 12px; font-weight: 700; color: var(--ink-2); flex-shrink: 0; font-variant-numeric: tabular-nums; }
+    .v-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; align-items: center; }
+    .v-pill { font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2); }
+    .v-pill.ok { background: var(--ok-bg); color: var(--ok); }
+    .v-pill.mix { background: var(--surface-amber); color: var(--warn); }
+    .v-pill.warn { background: var(--accent-soft); color: var(--accent); }
+    .v-hours { font-size: 12px; color: var(--ink-3); margin-top: 4px; }
+    .v-note { font-size: 13px; color: var(--ink-2); line-height: 1.45; margin: 4px 0 0; }
+    .v-egg { font-size: 12px; color: var(--warn); font-weight: 650; margin-top: 4px; }
+    .exp-sec-title { font-size: 13px; font-weight: 800; color: var(--ink-2); margin: 14px 0 6px; }
 
     /* Boarding-pass booking cards (Hawaii style) */
     .pass-card {
@@ -633,7 +662,7 @@
         <div class="offline-banner" role="status">已进入离线模式 · 行程、毛毡地图与入住指南照常可用</div>
 
         <div class="hero-wrap">
-          <img class="hero-img" src="art/hero_diorama.webp?v=v1" alt="Joy Woods 红木林木屋与海岸微缩毛毡模型" />
+          <img class="hero-img" src="art/hero_diorama.webp?v=v2" alt="Joy Woods 红木林木屋与海岸微缩毛毡模型" />
         </div>
 
         <div class="spine-list" id="dayCards"></div>
@@ -646,17 +675,17 @@
       <div id="dayDetail" hidden></div>
     </section>
 
-    <!-- TAB 3 (CENTER): EXPLORE 17 CLUSTERS -->
-    <section id="v-explore" hidden aria-label="探索 17 组玩乐">
+    <!-- TAB 3 (CENTER): EXPLORE (PLAY / EAT / CAFE / SAVED) -->
+    <section id="v-explore" hidden aria-label="探索逛玩、吃饭与咖啡">
       <header class="top-row">
         <div>
-          <div class="eyebrow">170 篇小红书深读 · 761 张图</div>
+          <div class="eyebrow">17 组 · 761 张实拍</div>
           <h1 class="h1-main" style="font-size:26px">去哪儿玩</h1>
         </div>
         <a class="quiet-pill" href="gallery.html">大图全览 ↗</a>
       </header>
-      <div class="preset-strip" id="expFilters" role="group" aria-label="筛选景点" style="margin-top:12px"></div>
-      <div class="preset-strip" id="expSorts" role="group" aria-label="排序方式" style="margin-top:-6px"></div>
+      <div class="sub-tabs" id="expCats" role="group" aria-label="大类切换"></div>
+      <div class="preset-strip" id="expFilters" role="group" aria-label="筛选与排序"></div>
       <div class="exp-list" id="expList"></div>
     </section>
 
@@ -705,7 +734,7 @@
 
     <div class="map-stage" id="mapStage">
       <div class="map-world" id="mapWorld">
-        <img src="art/map_sonoma.webp?v=v1" alt="Sonoma 与北湾海岸红木林毛毡地图" />
+        <img src="art/map_sonoma.webp?v=v2" alt="Sonoma 与北湾海岸红木林毛毡地图" />
         <svg class="map-svg" id="mapSvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
       </div>
       <div class="map-pins" id="mapPins"></div>
@@ -855,7 +884,7 @@
     const FRI_STOPS = [
       { time: "14:00", title: "南湾出发", tag: "约 2~2.5 小时", note: "周五下午易堵车，尽量赶在 16:53 日落前进山（记得先下好离线地图）。" },
       { time: "16:00", title: "镇上有网处截屏密码", tag: "必做", hard: true, spotId: "sebastopol_town", note: "门锁 4 位密码 16:00 才解锁，进了 Joy Rd 树林几乎无信号，务必先在 Sebastopol 或 Occidental 截屏。" },
-      { time: "16:15", title: "Altamont 杂货店补给", tag: "距木屋 4 分", spotId: "occidental_village", thumb: "./joy_woods_spots_assets/altamont_1.jpg", note: "Occidental 镇上，每日 09:00~20:00，买烤鸡、沙拉、饮料和周六早餐最省事。" },
+      { time: "16:15", title: "Altamont 杂货店补给", tag: "距木屋 4 分", spotId: "occidental_village", thumb: "./joy_woods_spots_assets/altamont_1.jpg", note: "Occidental 镇上，周五六 09:00~19:30，买烤鸡、沙拉、饮料和周六早餐最省事。" },
       { time: "16:30", title: "入住 Joy Woods 木屋", tag: "16:00 起", cabin: true, spotId: "joy_woods", note: "打开楼梯旁北墙 Nest 暖气（建议 20~22°C）、趁天光分房，连 Wi-Fi 并开 Wi-Fi Calling。" },
       { time: "18:30", title: "木屋晚餐与桌游夜", tag: "宅屋开启", cabin: true, spotId: "joy_woods", note: "提醒：屋里壁炉、木炉与蜡烛全部禁用，别白买木柴和香薰蜡烛。" }
     ];
@@ -903,6 +932,8 @@
     let DATA = null;
     let SPOTS = [];
     let SPOT_MAP = {};
+    let VENUES = [];
+    let VENUE_MAP = {};
 
     const defaultState = {
       tab: "trips",
@@ -910,6 +941,7 @@
       satPreset: "cozy",
       sunPreset: "marin",
       extraStops: { fri: [], sat: [], sun: [] },
+      expCat: "play",
       expFilter: "near",
       expSort: "drive",
       prepTab: "cabin",
@@ -972,20 +1004,22 @@
       else base = (SUN_PRESETS[state.sunPreset] || SUN_PRESETS.marin).stops;
       const extras = (state.extraStops[dayKey] || []).map((id, idx) => {
         const sp = SPOT_MAP[id];
-        if (!sp) return null;
-        return { time: "加选", title: sp.name, tag: sp.drive || "", spotId: sp.id, note: sp.zh || "", extraIdx: idx };
+        if (sp) return { time: "加选", title: sp.name, tag: sp.drive || "", spotId: sp.id, note: sp.zh || "", extraIdx: idx };
+        const vn = VENUE_MAP[id];
+        if (vn) return { time: "加选", title: vn.name, tag: `约 ${vn.driveMin} 分`, spotId: vn.cluster, venueId: vn.id, thumb: vn.img || "", noThumb: !vn.img, note: vn.note || "", extraIdx: idx };
+        return null;
       }).filter(Boolean);
       return [...base, ...extras];
     }
 
     function getDayMeta(dayKey) {
-      if (dayKey === "fri") return { key: "fri", num: "DAY 1", date: "12/18 周五", place: "入住", title: "进山入住 · 暖气桌游", drive: "约 2~2.5h", wx: "4~15°C · 雨 5% · 16:53 落", icon: "art/ico_cabin.webp?v=v1", summary: "16:00 截密码 · 16:15 买烤鸡 · 16:30 入住", sub: "进 Joy Rd 前先在镇上截屏门锁码", cabinTag: "16:00 起宅屋" };
+      if (dayKey === "fri") return { key: "fri", num: "DAY 1", date: "12/18 周五", place: "入住", title: "进山入住 · 暖气桌游", drive: "约 2~2.5h", wx: "4~15°C · 雨 5% · 16:53 落", icon: "art/ico_cabin.webp?v=v2", summary: "16:00 截密码 · 16:15 买烤鸡 · 16:30 入住", sub: "进 Joy Rd 前先在镇上截屏门锁码", cabinTag: "16:00 起宅屋" };
       if (dayKey === "sat") {
         const p = SAT_PRESETS[state.satPreset] || SAT_PRESETS.cozy;
-        return { key: "sat", num: "DAY 2", date: "12/19 周六", place: "宅屋日", title: p.title, drive: p.driveSummary, wx: "7~16°C · 晴 · 雨 6%", icon: "art/ico_pastel.webp?v=v1", summary: p.stops.slice(0, 3).map(s => `${s.time} ${s.title.replace(" 买面包","").replace(" 买早午餐","")}`).join(" · "), sub: "点开可切 4 套宅屋节奏", cabinTag: p.cabinHours.replace("今日留给", ""), focus: true };
+        return { key: "sat", num: "DAY 2", date: "12/19 周六", place: "宅屋日", title: p.title, drive: p.driveSummary, wx: "7~16°C · 晴 · 雨 6%", icon: "art/ico_pastel.webp?v=v2", summary: p.stops.slice(0, 3).map(s => `${s.time} ${s.title.replace(" 买面包","").replace(" 买早午餐","")}`).join(" · "), sub: "点开可切 4 套宅屋节奏", cabinTag: p.cabinHours.replace("今日留给", ""), focus: true };
       }
       const p = SUN_PRESETS[state.sunPreset] || SUN_PRESETS.marin;
-      return { key: "sun", num: "DAY 3", date: "12/20 周日", place: "回南湾", title: p.label, drive: p.driveSummary, wx: "4~16°C · 午后雨 35~40%", icon: "art/ico_market.webp?v=v1", summary: "10:00 退房 · 11:00 压轴市集 · 午后顺路返程", sub: "点开可切 Petaluma 复古小镇", cabinTag: "10:00 退房" };
+      return { key: "sun", num: "DAY 3", date: "12/20 周日", place: "回南湾", title: p.label, drive: p.driveSummary, wx: "4~16°C · 午后雨 35~40%", icon: "art/ico_market.webp?v=v2", summary: "10:00 退房 · 11:00 压轴市集 · 午后顺路返程", sub: "点开可切 Petaluma 复古小镇", cabinTag: "10:00 退房" };
     }
 
     // ==================== RENDER: TRIPS ====================
@@ -1110,6 +1144,7 @@
       el.querySelectorAll("[data-stop-idx]").forEach(b => b.addEventListener("click", () => {
         const st = stops[Number(b.dataset.stopIdx)];
         if (st.spotId === "joy_woods") openCabinSheet();
+        else if (st.venueId && VENUE_MAP[st.venueId]) openVenueSheet(VENUE_MAP[st.venueId], st.extraIdx != null ? { dayKey, extraIdx: st.extraIdx } : null);
         else if (st.spotId && SPOT_MAP[st.spotId]) openSpotSheet(SPOT_MAP[st.spotId], st.extraIdx != null ? { dayKey, extraIdx: st.extraIdx } : null);
         else toast(st.note);
       }));
@@ -1128,90 +1163,179 @@
     }
 
     // ==================== RENDER: EXPLORE ====================
-    function renderExplore() {
-      const filters = [
-        { id: "near", label: "30 分钟内（宅屋推荐）" },
-        { id: "all", label: `全部 ${SPOTS.length} 组` },
-        { id: "want", label: `想去 (${Object.values(picks).filter(v => v === "want").length})` },
-        { id: "indoor", label: "雨天/室内可去" },
-        { id: "D", label: "看海路线" },
-        { id: "F", label: "周日顺路返程" }
-      ];
-      $("#expFilters").innerHTML = filters.map(f =>
-        `<button type="button" class="chip" data-ef="${f.id}" aria-pressed="${state.expFilter === f.id}">${esc(f.label)}</button>`
-      ).join("");
-      $("#expFilters").querySelectorAll("[data-ef]").forEach(b => b.addEventListener("click", () => {
-        state.expFilter = b.dataset.ef; saveState(); renderExplore();
-      }));
-
-      const sorts = [
-        { id: "drive", label: "按离木屋近到远" },
-        { id: "rank", label: "按小红书好评排行" },
-        { id: "photos", label: "按照片数多到少" }
-      ];
-      $("#expSorts").innerHTML = sorts.map(s =>
-        `<button type="button" class="chip" data-es="${s.id}" aria-pressed="${state.expSort === s.id}">${esc(s.label)}</button>`
-      ).join("");
-      $("#expSorts").querySelectorAll("[data-es]").forEach(b => b.addEventListener("click", () => {
-        state.expSort = b.dataset.es; saveState(); renderExplore();
-      }));
-
-      let list = SPOTS.slice();
-      if (state.expFilter === "near") list = list.filter(s => s.driveMin <= 27);
-      else if (state.expFilter === "want") list = list.filter(s => picks[s.id] === "want");
-      else if (state.expFilter === "indoor") list = list.filter(s => s.indoor);
-      else if (state.expFilter === "D" || state.expFilter === "F") list = list.filter(s => s.zone === state.expFilter);
-
-      if (state.expSort === "drive") list.sort((a, b) => a.driveMin - b.driveMin || a.rank - b.rank);
-      else if (state.expSort === "rank") list.sort((a, b) => a.rank - b.rank);
-      else if (state.expSort === "photos") list.sort((a, b) => (b.photos?.length || 0) - (a.photos?.length || 0));
-
-      if (!list.length) {
-        $("#expList").innerHTML = `<div class="guide-card"><p class="guide-text">这个筛选下暂时没有地点，先切回「25 分钟内」或「全部 17 组」看看。</p></div>`;
-        return;
-      }
-
-      $("#expList").innerHTML = list.map(s => {
-        const pk = picks[s.id] || "";
-        const cover = s.photos && s.photos[0] ? s.photos[0].src : "";
-        const a = s.audit || {};
-        return `
-          <article class="exp-card">
-            <button type="button" class="exp-cover-btn" data-open-spot="${s.id}" aria-haspopup="dialog" aria-label="查看 ${esc(s.name)} 详情与实拍">
-              <img src="${esc(cover)}" alt="${esc(s.name)}" loading="lazy" />
-              <span class="exp-badges">
-                <span class="exp-badge ok">好评 ${a.posRate ?? 0}% (${a.pos ?? 0}/${a.read ?? 0})</span>
-                <span class="exp-badge">#${s.rank}</span>
-              </span>
-              <span class="exp-cnt">${(s.photos || []).length} 张实拍</span>
-            </button>
-            <div class="exp-body">
-              <div class="exp-title-row">
-                <h2 class="exp-title">${esc(s.name)}</h2>
-                <span class="exp-drive">${esc(s.drive)}</span>
+    function renderVenueCard(v) {
+      const pk = picks[v.id] || "";
+      const vLabel = v.verdict === "ok" ? "好评稳" : v.verdict === "mix" ? "两极" : "避雷";
+      const urls = navUrls({ q: v.q, lat: (SPOT_MAP[v.cluster] || DATA.cabin).lat, lng: (SPOT_MAP[v.cluster] || DATA.cabin).lng });
+      const thumb = v.img ? `<button type="button" class="v-thumb-btn" data-open-venue="${v.id}" aria-haspopup="dialog" aria-label="查看 ${esc(v.name)} 详情"><img src="${esc(v.img)}" alt="${esc(v.name)}" loading="lazy" /></button>` : "";
+      return `
+        <article class="v-card ${v.verdict === "warn" ? "is-warn" : ""}">
+          <div class="v-top">
+            ${thumb}
+            <div class="v-info">
+              <div class="v-head">
+                <button type="button" class="v-name-btn" data-open-venue="${v.id}" aria-haspopup="dialog">${esc(v.name)}</button>
+                <span class="v-drive">约 ${v.driveMin} 分</span>
               </div>
-              <p class="exp-zh">${esc(s.zh)}</p>
-              <div class="exp-actions">
-                <button type="button" class="mini-btn want" data-pk="${s.id}:want" aria-pressed="${pk === "want"}">想去 ✓</button>
-                <button type="button" class="mini-btn maybe" data-pk="${s.id}:maybe" aria-pressed="${pk === "maybe"}">备选</button>
-                <button type="button" class="mini-btn skip" data-pk="${s.id}:skip" aria-pressed="${pk === "skip"}">跳过</button>
-                <button type="button" class="mini-btn detail" data-open-spot="${s.id}" aria-haspopup="dialog">看图与导航</button>
+              <div class="v-tags">
+                <span class="v-pill ${v.verdict}">${vLabel}</span>
+                <span class="v-pill">${esc(v.sub)}</span>
+                ${v.closedSun ? `<span class="v-pill warn">周日公休</span>` : ""}
               </div>
+              <div class="v-hours">${esc(v.hours)}</div>
+              <p class="v-note">${esc(v.note)}</p>
+              ${v.egg ? `<div class="v-egg">去蛋提醒：${esc(v.egg)}</div>` : ""}
             </div>
-          </article>
-        `;
-      }).join("");
+          </div>
+          <div class="exp-actions" style="margin-top:0">
+            <button type="button" class="mini-btn want" data-pk="${v.id}:want" aria-pressed="${pk === "want"}">想去 ✓</button>
+            <button type="button" class="mini-btn" data-add-sat="${v.id}">+ 周六</button>
+            <button type="button" class="mini-btn" data-add-sun="${v.id}">+ 周日</button>
+            <a class="mini-btn detail" href="${urls.apple}" target="_blank" rel="noopener">导航 ↗</a>
+          </div>
+        </article>
+      `;
+    }
 
-      $("#expList").querySelectorAll("[data-open-spot]").forEach(b => b.addEventListener("click", () => {
-        openSpotSheet(SPOT_MAP[b.dataset.openSpot]);
-      }));
-      $("#expList").querySelectorAll("[data-pk]").forEach(b => b.addEventListener("click", () => {
+    function renderSpotCard(s) {
+      const pk = picks[s.id] || "";
+      const cover = s.photos && s.photos[0] ? s.photos[0].src : "";
+      const a = s.audit || {};
+      return `
+        <article class="exp-card">
+          <button type="button" class="exp-cover-btn" data-open-spot="${s.id}" aria-haspopup="dialog" aria-label="查看 ${esc(s.name)} 详情与实拍">
+            <img src="${esc(cover)}" alt="${esc(s.name)}" loading="lazy" />
+            <span class="exp-badges">
+              <span class="exp-badge ok">好评 ${a.posRate ?? 0}% (${a.pos ?? 0}/${a.read ?? 0})</span>
+              <span class="exp-badge">#${s.rank}</span>
+            </span>
+            <span class="exp-cnt">${(s.photos || []).length} 张实拍</span>
+          </button>
+          <div class="exp-body">
+            <div class="exp-title-row">
+              <h2 class="exp-title">${esc(s.name)}</h2>
+              <span class="exp-drive">${esc(s.drive)}</span>
+            </div>
+            <p class="exp-zh">${esc(s.zh)}</p>
+            <div class="exp-actions">
+              <button type="button" class="mini-btn want" data-pk="${s.id}:want" aria-pressed="${pk === "want"}">想去 ✓</button>
+              <button type="button" class="mini-btn maybe" data-pk="${s.id}:maybe" aria-pressed="${pk === "maybe"}">备选</button>
+              <button type="button" class="mini-btn skip" data-pk="${s.id}:skip" aria-pressed="${pk === "skip"}">跳过</button>
+              <button type="button" class="mini-btn detail" data-open-spot="${s.id}" aria-haspopup="dialog">看图与导航</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function bindExploreActions() {
+      const box = $("#expList");
+      box.querySelectorAll("[data-open-spot]").forEach(b => b.addEventListener("click", () => openSpotSheet(SPOT_MAP[b.dataset.openSpot])));
+      box.querySelectorAll("[data-open-venue]").forEach(b => b.addEventListener("click", () => openVenueSheet(VENUE_MAP[b.dataset.openVenue])));
+      box.querySelectorAll("[data-add-sat]").forEach(b => b.addEventListener("click", () => addExtra("sat", b.dataset.addSat)));
+      box.querySelectorAll("[data-add-sun]").forEach(b => b.addEventListener("click", () => addExtra("sun", b.dataset.addSun)));
+      box.querySelectorAll("[data-pk]").forEach(b => b.addEventListener("click", () => {
         const [id, val] = b.dataset.pk.split(":");
         picks[id] = picks[id] === val ? "" : val;
         if (!picks[id]) delete picks[id];
         savePicks();
         renderExplore();
       }));
+    }
+
+    function renderExplore() {
+      const savedCount = SPOTS.filter(s => picks[s.id] === "want").length + VENUES.filter(v => picks[v.id] === "want").length;
+      const cats = [
+        { id: "play", label: "逛玩" },
+        { id: "eat", label: "吃饭" },
+        { id: "cafe", label: "咖啡面包" },
+        { id: "saved", label: `想去 (${savedCount})` }
+      ];
+      $("#expCats").innerHTML = cats.map(c =>
+        `<button type="button" class="sub-tab" data-ec="${c.id}" aria-pressed="${state.expCat === c.id}">${esc(c.label)}</button>`
+      ).join("");
+      $("#expCats").querySelectorAll("[data-ec]").forEach(b => b.addEventListener("click", () => {
+        state.expCat = b.dataset.ec;
+        state.expFilter = "near";
+        saveState();
+        renderExplore();
+      }));
+
+      const fRow = $("#expFilters");
+      const box = $("#expList");
+
+      if (state.expCat === "saved") {
+        fRow.hidden = true;
+        const ws = SPOTS.filter(s => picks[s.id] === "want");
+        const we = VENUES.filter(v => v.kind === "eat" && picks[v.id] === "want");
+        const wc = VENUES.filter(v => v.kind === "cafe" && picks[v.id] === "want");
+        if (!ws.length && !we.length && !wc.length) {
+          box.innerHTML = `<div class="guide-card"><p class="guide-text">还没有点「想去」的地方。在「逛玩」「吃饭」或「咖啡面包」里打勾后会自动汇总到这里。</p></div>`;
+          return;
+        }
+        let html = "";
+        if (wc.length) html += `<h2 class="exp-sec-title">咖啡 · 面包 (${wc.length})</h2>` + wc.map(renderVenueCard).join("");
+        if (we.length) html += `<h2 class="exp-sec-title">吃饭 (${we.length})</h2>` + we.map(renderVenueCard).join("");
+        if (ws.length) html += `<h2 class="exp-sec-title">逛玩 (${ws.length})</h2>` + ws.map(renderSpotCard).join("");
+        box.innerHTML = html;
+        bindExploreActions();
+        return;
+      }
+
+      fRow.hidden = false;
+      if (state.expCat === "eat" || state.expCat === "cafe") {
+        const filters = [
+          { id: "near", label: "30分内" },
+          { id: "all", label: "全部" },
+          { id: "ok", label: "仅看稳店" },
+          { id: "sun", label: "周日营业" }
+        ];
+        fRow.innerHTML = filters.map(f =>
+          `<button type="button" class="chip" data-ef="${f.id}" aria-pressed="${state.expFilter === f.id}">${f.label}</button>`
+        ).join("");
+        fRow.querySelectorAll("[data-ef]").forEach(b => b.addEventListener("click", () => {
+          state.expFilter = b.dataset.ef; saveState(); renderExplore();
+        }));
+        let list = VENUES.filter(v => v.kind === state.expCat);
+        if (state.expFilter === "near") list = list.filter(v => v.driveMin <= 30);
+        else if (state.expFilter === "ok") list = list.filter(v => v.verdict === "ok");
+        else if (state.expFilter === "sun") list = list.filter(v => !v.closedSun);
+        list.sort((a, b) => a.driveMin - b.driveMin || (a.verdict === "ok" ? 0 : 1) - (b.verdict === "ok" ? 0 : 1));
+        box.innerHTML = list.length ? list.map(renderVenueCard).join("") : `<div class="guide-card"><p class="guide-text">这个筛选下没有门店，切「全部」看看。</p></div>`;
+        bindExploreActions();
+        return;
+      }
+
+      const filters = [
+        { id: "near", label: "30分内" },
+        { id: "all", label: `全部 ${SPOTS.length}` },
+        { id: "indoor", label: "雨天" },
+        { id: "D", label: "看海" },
+        { id: "F", label: "顺路" }
+      ];
+      const sortLabel = state.expSort === "drive" ? "近→远" : state.expSort === "rank" ? "好评" : "图多";
+      fRow.innerHTML = filters.map(f =>
+        `<button type="button" class="chip" data-ef="${f.id}" aria-pressed="${state.expFilter === f.id}">${f.label}</button>`
+      ).join("") + `<button type="button" class="chip" id="sortCycleBtn" aria-label="${sortLabel}，切换排序">${sortLabel} <span aria-hidden="true">⇅</span></button>`;
+      fRow.querySelectorAll("[data-ef]").forEach(b => b.addEventListener("click", () => {
+        state.expFilter = b.dataset.ef; saveState(); renderExplore();
+      }));
+      $("#sortCycleBtn").addEventListener("click", () => {
+        state.expSort = state.expSort === "drive" ? "rank" : state.expSort === "rank" ? "photos" : "drive";
+        saveState(); renderExplore();
+      });
+
+      let list = SPOTS.slice();
+      if (state.expFilter === "near") list = list.filter(s => s.driveMin <= 27);
+      else if (state.expFilter === "indoor") list = list.filter(s => s.indoor);
+      else if (state.expFilter === "D" || state.expFilter === "F") list = list.filter(s => s.zone === state.expFilter);
+
+      if (state.expSort === "drive") list.sort((a, b) => a.driveMin - b.driveMin || a.rank - b.rank);
+      else if (state.expSort === "rank") list.sort((a, b) => a.rank - b.rank);
+      else list.sort((a, b) => (b.photos?.length || 0) - (a.photos?.length || 0));
+
+      box.innerHTML = list.length ? list.map(renderSpotCard).join("") : `<div class="guide-card"><p class="guide-text">这个筛选下暂时没有地点，切回「全部」看看。</p></div>`;
+      bindExploreActions();
     }
 
     // ==================== RENDER: BOOKINGS ====================
@@ -1768,6 +1892,60 @@
       }
     }
 
+    function openVenueSheet(v, extraRef = null) {
+      const parent = SPOT_MAP[v.cluster];
+      const urls = navUrls({ q: v.q, lat: (parent || DATA.cabin).lat, lng: (parent || DATA.cabin).lng });
+      const pk = picks[v.id] || "";
+      const key = v.name.split(/[（(]/)[0].trim().split(/\s+/)[0].toLowerCase();
+      const matched = [];
+      if (parent && parent.photos) {
+        parent.photos.forEach(p => {
+          if (p.src === v.img) matched.unshift(p);
+          else if (key.length >= 4 && ((p.src + " " + (p.cap || "")).toLowerCase().includes(key))) matched.push(p);
+        });
+      }
+      const stripHtml = matched.length ? `<div class="photo-strip">${matched.slice(0, 12).map((p, i) => `
+        <button type="button" data-vlb="${i}" aria-label="放大查看第 ${i + 1} 张">
+          <img src="${esc(p.src)}" alt="${esc(p.cap || v.name)}" loading="lazy" />
+          <span class="photo-cap-chip">${esc(p.tag || "")}${p.cap ? " · " + esc(p.cap) : ""}</span>
+        </button>
+      `).join("")}</div>` : "";
+      openSheet(v.name, `${v.sub} · 距木屋约 ${v.driveMin} 分钟`, `
+        ${stripHtml}
+        <div class="exp-actions" style="margin-top:0">
+          <button type="button" class="mini-btn want" id="vPkBtn" aria-pressed="${pk === "want"}">想去 ✓</button>
+          <button type="button" class="mini-btn" id="vAddSat">+ 加入周六</button>
+          <button type="button" class="mini-btn" id="vAddSun">+ 加入周日</button>
+          ${extraRef ? `<button type="button" class="mini-btn" id="vRm" style="color:var(--accent)">移出当天</button>` : ""}
+        </div>
+        <div class="nav-row">
+          <a class="nav-link" href="${urls.apple}" target="_blank" rel="noopener">Apple 地图导航 ↗</a>
+          <a class="nav-link" href="${urls.google}" target="_blank" rel="noopener">Google 地图 ↗</a>
+        </div>
+        ${v.egg ? `<div class="egg-box">去蛋提醒：${esc(v.egg)}</div>` : ""}
+        <div class="sh-block"><strong>营业时间：</strong>${esc(v.hours)}${v.closedSun ? "（周日公休）" : ""}</div>
+        <div class="sh-block"><strong>小红书与核查要点：</strong>${esc(v.note)}</div>
+        ${parent ? `<div class="dv-actions"><button type="button" class="btn-secondary" id="vOpenParent" style="flex:1">看「${esc(parent.short)}」整组实拍</button><button type="button" class="btn-secondary" id="vGoMap">地图看位置</button></div>` : ""}
+      `, body => {
+        body.querySelectorAll("[data-vlb]").forEach(b => b.addEventListener("click", () => openLightbox(matched, Number(b.dataset.vlb))));
+        body.querySelector("#vPkBtn").addEventListener("click", () => {
+          picks[v.id] = picks[v.id] === "want" ? "" : "want";
+          if (!picks[v.id]) delete picks[v.id];
+          savePicks();
+          body.querySelector("#vPkBtn").setAttribute("aria-pressed", String(picks[v.id] === "want"));
+          if (state.tab === "explore") renderExplore();
+        });
+        body.querySelector("#vAddSat").addEventListener("click", () => addExtra("sat", v.id));
+        body.querySelector("#vAddSun").addEventListener("click", () => addExtra("sun", v.id));
+        const rm = body.querySelector("#vRm");
+        if (rm && extraRef) rm.addEventListener("click", () => { state.extraStops[extraRef.dayKey].splice(extraRef.extraIdx, 1); saveState(); closeSheet(); renderTrips(); toast("已移出当天行程"); });
+        const op = body.querySelector("#vOpenParent");
+        if (op && parent) op.addEventListener("click", () => openSpotSheet(parent));
+        const gm = body.querySelector("#vGoMap");
+        if (gm && parent) gm.addEventListener("click", () => { closeSheet(); state.mapFilter = "all"; state.mapSelected = parent.id; saveState(); switchTab("map"); });
+      });
+    }
+
     function openSpotSheet(sp, extraRef = null) {
       const a = sp.audit || {};
       const urls = navUrls(sp);
@@ -1895,7 +2073,10 @@
         lines.push(`\n${m.date} · ${m.title}`);
         getDayStops(k).forEach(s => lines.push(`  ${s.time} ${s.title}${s.tag ? "（" + s.tag + "）" : ""}`));
       });
-      const want = SPOTS.filter(s => picks[s.id] === "want").map(s => s.name);
+      const want = [
+        ...SPOTS.filter(s => picks[s.id] === "want").map(s => s.name),
+        ...VENUES.filter(v => picks[v.id] === "want").map(v => v.name)
+      ];
       if (want.length) lines.push(`\n想去清单：${want.join("、")}`);
       copyText(lines.join("\n"), "已复制整份行程");
     });
@@ -1934,7 +2115,7 @@
     syncOnline();
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("sw.js?v=v1").catch(() => {});
+      navigator.serviceWorker.register("sw.js?v=v2").catch(() => {});
       navigator.serviceWorker.addEventListener("message", e => {
         if (!e.data) return;
         const bar = $("#pwaBar"), txt = $("#pwaTxt"), btn = $("#cacheBtn");
@@ -1960,12 +2141,14 @@
       else if (params.get("view") === "rank" || params.get("view") === "all") switchTab("explore");
     }
 
-    fetch("data/spots.json?v=v1")
+    fetch("data/spots.json?v=v2")
       .then(r => r.json())
       .then(data => {
         DATA = data;
         SPOTS = data.spots || [];
         SPOT_MAP = Object.fromEntries(SPOTS.map(s => [s.id, s]));
+        VENUES = data.venues || [];
+        VENUE_MAP = Object.fromEntries(VENUES.map(v => [v.id, v]));
         switchTab(state.tab || "trips");
         checkHash();
       })
