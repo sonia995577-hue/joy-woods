@@ -10,9 +10,9 @@
   <meta name="apple-mobile-web-app-title" content="Joy Woods" />
   <meta name="theme-color" content="#FFFFFF" />
   <title>Joy Woods · 周末木屋伴侣</title>
-  <link rel="manifest" href="manifest.webmanifest?v=v4" />
-  <link rel="apple-touch-icon" sizes="180x180" href="art/apple-touch-icon.png?v=v4" />
-  <link rel="icon" type="image/png" sizes="192x192" href="art/icon-192.png?v=v4" />
+  <link rel="manifest" href="manifest.webmanifest?v=v5" />
+  <link rel="apple-touch-icon" sizes="180x180" href="art/apple-touch-icon.png?v=v5" />
+  <link rel="icon" type="image/png" sizes="192x192" href="art/icon-192.png?v=v5" />
   <link rel="stylesheet" href="lib/leaflet.css" />
   <style>
     :root {
@@ -396,7 +396,7 @@
     .map-top {
       position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); left: 12px; right: 12px;
       z-index: 45; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      pointer-events: none; max-width: 680px; margin: 0 auto;
+      pointer-events: none; max-width: 920px; margin: 0 auto;
     }
     .map-filters {
       pointer-events: auto; display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none;
@@ -469,7 +469,8 @@
       font-size: 17px; font-weight: 700; display: grid; place-items: center; cursor: pointer;
     }
 
-    #leafletWrap { position: absolute; inset: 0; z-index: 32; }
+    #leafletWrap { position: absolute; inset: 0; z-index: 32; background: #F4F7F4; }
+    #leafletWrap .leaflet-control-attribution { font-size: 10px; background: rgba(255, 255, 255, 0.82); color: var(--ink-2); }
     .leaflet-offline-note {
       position: fixed; top: calc(64px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
       z-index: 46; background: var(--ink); color: #FFFFFF; font-size: 12px; font-weight: 650;
@@ -477,11 +478,24 @@
     }
 
     .map-sheet {
-      position: fixed; left: 12px; right: 12px; bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+      position: fixed; left: 12px; right: 12px; bottom: calc(74px + env(safe-area-inset-bottom, 0px));
       max-width: 440px; margin: 0 auto; z-index: 44;
-      background: #FFFFFF; border: 1px solid var(--line); border-radius: 22px;
-      box-shadow: 0 12px 30px rgba(31, 29, 26, 0.12);
-      padding: 12px 14px;
+      background: #FFFFFF;
+      border: 1px solid var(--line); border-radius: 20px;
+      box-shadow: 0 10px 28px rgba(31, 29, 26, 0.11);
+      padding: 10px 13px;
+    }
+    .map-sheet.is-collapsed .ms-body { display: none; }
+    .ms-head-acts { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    @media (min-width: 840px) {
+      .mp-lbl { font-size: 13px; }
+      .mp-pin.is-cabin .mp-lbl { font-size: 14px; }
+      .map-ctrls { right: 20px; top: 72px; }
+    }
+    @media (min-width: 1120px) {
+      .map-sheet {
+        left: 20px; right: auto; bottom: 20px; width: 328px; max-width: none; margin: 0;
+      }
     }
     .ms-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .ms-title { font-size: 14px; font-weight: 800; color: var(--ink); margin: 0; }
@@ -492,7 +506,12 @@
     }
     .ms-row { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
     .ms-thumb { width: 58px; height: 58px; border-radius: 14px; object-fit: cover; flex-shrink: 0; background: var(--surface-2); }
-    .ms-pills { display: flex; gap: 6px; overflow-x: auto; margin-top: 10px; scrollbar-width: none; padding-bottom: 2px; }
+    .ms-pills {
+      display: flex; gap: 6px; overflow-x: auto; margin: 10px -13px 0; padding: 0 13px 2px;
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), transparent 100%);
+      mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), transparent 100%);
+    }
     .ms-pills::-webkit-scrollbar { display: none; }
 
     /* Floating dark pill bottom dock (exact Hawaii signature) */
@@ -662,7 +681,7 @@
         <div class="offline-banner" role="status">已进入离线模式 · 行程、毛毡地图与入住指南照常可用</div>
 
         <div class="hero-wrap">
-          <img class="hero-img" src="art/hero_diorama.webp?v=v4" alt="Joy Woods 红木林木屋与海岸微缩毛毡模型" />
+          <img class="hero-img" src="art/hero_diorama.webp?v=v5" alt="Joy Woods 红木林木屋与海岸微缩毛毡模型" />
         </div>
 
         <div class="spine-list" id="dayCards"></div>
@@ -734,7 +753,7 @@
 
     <div class="map-stage" id="mapStage">
       <div class="map-world" id="mapWorld">
-        <img src="art/map_sonoma.webp?v=v4" alt="Sonoma 与北湾海岸红木林毛毡地图" />
+        <img src="art/map_sonoma.webp?v=v5" alt="Sonoma 与北湾海岸红木林毛毡地图" />
         <svg class="map-svg" id="mapSvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
       </div>
       <div class="map-pins" id="mapPins"></div>
@@ -953,6 +972,7 @@
       mapFilter: "near",
       mapMode: "plush",
       mapSelected: null,
+      mapSheetCollapsed: false,
       packed: {},
       customPack: []
     };
@@ -1018,13 +1038,13 @@
     }
 
     function getDayMeta(dayKey) {
-      if (dayKey === "fri") return { key: "fri", num: "DAY 1", date: "12/18 周五", place: "入住", title: "进山入住 · 暖气桌游", drive: "约 2~2.5h", wx: "4~15°C · 雨 5% · 16:53 落", icon: "art/ico_cabin.webp?v=v4", summary: "16:00 截密码 · 16:15 买烤鸡 · 16:30 入住", sub: "进 Joy Rd 前先在镇上截屏门锁码", cabinTag: "16:00 起宅屋" };
+      if (dayKey === "fri") return { key: "fri", num: "DAY 1", date: "12/18 周五", place: "入住", title: "进山入住 · 暖气桌游", drive: "约 2~2.5h", wx: "4~15°C · 雨 5% · 16:53 落", icon: "art/ico_cabin.webp?v=v5", summary: "16:00 截密码 · 16:15 买烤鸡 · 16:30 入住", sub: "进 Joy Rd 前先在镇上截屏门锁码", cabinTag: "16:00 起宅屋" };
       if (dayKey === "sat") {
         const p = SAT_PRESETS[state.satPreset] || SAT_PRESETS.cozy;
-        return { key: "sat", num: "DAY 2", date: "12/19 周六", place: "宅屋日", title: p.title, drive: p.driveSummary, wx: "7~16°C · 晴 · 雨 6%", icon: "art/ico_pastel.webp?v=v4", summary: "10:00 自然醒 · 11:00 出门 · 午后大块宅屋", sub: "点开可切 4 套宅屋节奏", cabinTag: p.cabinHours.replace("11:00 后", ""), focus: true };
+        return { key: "sat", num: "DAY 2", date: "12/19 周六", place: "宅屋日", title: p.title, drive: p.driveSummary, wx: "7~16°C · 晴 · 雨 6%", icon: "art/ico_pastel.webp?v=v5", summary: "10:00 自然醒 · 11:00 出门 · 午后大块宅屋", sub: "点开可切 4 套宅屋节奏", cabinTag: p.cabinHours.replace("11:00 后", ""), focus: true };
       }
       const p = SUN_PRESETS[state.sunPreset] || SUN_PRESETS.marin;
-      return { key: "sun", num: "DAY 3", date: "12/20 周日", place: "回南湾", title: p.label, drive: p.driveSummary, wx: "4~16°C · 午后雨 35~40%", icon: "art/ico_market.webp?v=v4", summary: "08:30 洗漱 · 10:00 退房 · 11:00 市集", sub: "10:00 不可延迟，周六晚先收行李", cabinTag: "10:00 退房" };
+      return { key: "sun", num: "DAY 3", date: "12/20 周日", place: "回南湾", title: p.label, drive: p.driveSummary, wx: "4~16°C · 午后雨 35~40%", icon: "art/ico_market.webp?v=v5", summary: "08:30 洗漱 · 10:00 退房 · 11:00 市集", sub: "10:00 不可延迟，周六晚先收行李", cabinTag: "10:00 退房" };
     }
 
     // ==================== RENDER: TRIPS ====================
@@ -1473,28 +1493,46 @@
       layoutPlushPins();
     }
 
+    // Exact trimmed non-white bounds of map_sonoma.webp (864x1152 -> 782x830+44+181)
+    const ISLAND = { x0: 5.1, x1: 95.6, y0: 15.7, y1: 87.8, cx: 50.3, cy: 51.7, w: 0.905, h: 0.721 };
+    const MIN_SCALE = 0.55, MAX_SCALE = 5.0;
+
     function fitMap(filter) {
       const vw = window.innerWidth, vh = window.innerHeight;
-      const usableH = vh - 210;
-      const baseScale = Math.min((vw - 12) / (WORLD_W * 0.86), usableH / (WORLD_H * 0.78));
+      const isDesk = vw >= 1120;
+      const topPad = 60;
+      const sheetEl = $("#mapSheet");
+      const sheetRect = sheetEl ? sheetEl.getBoundingClientRect() : null;
+      // On desktop, .map-sheet sits in bottom-left corner so full center vertical space stays open!
+      const botPad = isDesk ? 84 : (sheetRect && sheetRect.height > 20 ? (vh - sheetRect.top + 8) : 184);
+      const usableW = Math.max(260, vw - (isDesk ? 40 : 8));
+      const usableH = Math.max(260, vh - topPad - botPad);
+      const centerOffsetY = ((topPad + (vh - botPad)) / 2) - (vh / 2);
+
       if (filter === "near") {
-        mapCam.scale = Math.max(1.15, Math.min(2.1, baseScale * 1.58));
-        mapCam.x = 0;
-        mapCam.y = (50 - 47) * WORLD_H / 100 * mapCam.scale - 22;
+        // Fill screen edge-to-edge while keeping all 9 near pins (x: 29.8..65.6, y: 34.0..53.8) clear of bars
+        const sW = usableW / (WORLD_W * (isDesk ? 0.50 : 0.53));
+        const sH = usableH / (WORLD_H * (isDesk ? 0.28 : 0.36));
+        mapCam.scale = Math.max(1.25, Math.min(isDesk ? 3.25 : 2.2, Math.min(sW, sH)));
+        mapCam.x = (50 - (isDesk ? 48.0 : 48.8)) / 100 * WORLD_W * mapCam.scale;
+        mapCam.y = (50 - (isDesk ? 44.5 : 46.2)) / 100 * WORLD_H * mapCam.scale + centerOffsetY;
       } else if (["fri", "sat", "sun"].includes(filter)) {
         const pts = getMapVisibleItems();
         const xs = pts.map(p => p.mx), ys = pts.map(p => p.my);
         const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
-        const spanX = Math.max(22, maxX - minX + 18) / 100 * WORLD_W;
-        const spanY = Math.max(22, maxY - minY + 18) / 100 * WORLD_H;
-        mapCam.scale = Math.max(0.85, Math.min(2.4, Math.min((vw - 44) / spanX, (vh - 250) / spanY)));
+        const spanX = Math.max(20, maxX - minX + 20) / 100 * WORLD_W;
+        const spanY = Math.max(20, maxY - minY + 18) / 100 * WORLD_H;
+        mapCam.scale = Math.max(0.95, Math.min(3.2, Math.min(usableW / spanX, usableH / spanY)));
         const midX = (minX + maxX) / 2, midY = (minY + maxY) / 2;
         mapCam.x = (50 - midX) / 100 * WORLD_W * mapCam.scale;
-        mapCam.y = (50 - midY) / 100 * WORLD_H * mapCam.scale - 26;
+        mapCam.y = (50 - midY) / 100 * WORLD_H * mapCam.scale + centerOffsetY;
       } else {
-        mapCam.scale = Math.max(0.66, Math.min(1.42, baseScale * 0.88));
-        mapCam.x = 0;
-        mapCam.y = -28;
+        // Fit generously to trimmed island / 17-pin bounds (zero artificial 0.88 shrink or 1.42 cap!)
+        const fitW = usableW / (WORLD_W * (isDesk ? ISLAND.w : 0.78));
+        const fitH = usableH / (WORLD_H * (isDesk ? ISLAND.h : 0.66));
+        mapCam.scale = Math.max(0.78, Math.min(2.6, Math.min(fitW, fitH)));
+        mapCam.x = (50 - (isDesk ? ISLAND.cx : 51.2)) / 100 * WORLD_W * mapCam.scale;
+        mapCam.y = (50 - ISLAND.cy) / 100 * WORLD_H * mapCam.scale + centerOffsetY;
       }
       applyMapTransform();
     }
@@ -1670,7 +1708,7 @@
           const dist = Math.hypot(a.x - b.x, a.y - b.y);
           const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
           if (lastDist > 0) {
-            const ns = Math.max(0.6, Math.min(3.2, mapCam.scale * (dist / lastDist)));
+            const ns = Math.max(MIN_SCALE, Math.min(MAX_SCALE, mapCam.scale * (dist / lastDist)));
             const ratio = ns / mapCam.scale;
             const vw = window.innerWidth / 2, vh = window.innerHeight / 2;
             mapCam.x = (mid.x - vw) - ((lastMid.x - vw) - mapCam.x) * ratio;
@@ -1686,15 +1724,39 @@
       stage.addEventListener("pointercancel", up);
       stage.addEventListener("wheel", e => {
         e.preventDefault();
-        const factor = e.deltaY < 0 ? 1.14 : 0.88;
-        mapCam.scale = Math.max(0.6, Math.min(3.2, mapCam.scale * factor));
+        const factor = e.deltaY < 0 ? 1.16 : 0.86;
+        const ns = Math.max(MIN_SCALE, Math.min(MAX_SCALE, mapCam.scale * factor));
+        const ratio = ns / mapCam.scale;
+        const vw = window.innerWidth / 2, vh = window.innerHeight / 2;
+        mapCam.x = (e.clientX - vw) - ((e.clientX - vw) - mapCam.x) * ratio;
+        mapCam.y = (e.clientY - vh) - ((e.clientY - vh) - mapCam.y) * ratio;
+        mapCam.scale = ns;
         applyMapTransform();
       }, { passive: false });
+      stage.addEventListener("dblclick", e => {
+        if (e.target.closest("button")) return;
+        const ns = Math.min(MAX_SCALE, mapCam.scale * 1.55);
+        const ratio = ns / mapCam.scale;
+        const vw = window.innerWidth / 2, vh = window.innerHeight / 2;
+        mapCam.x = (e.clientX - vw) - ((e.clientX - vw) - mapCam.x) * ratio;
+        mapCam.y = (e.clientY - vh) - ((e.clientY - vh) - mapCam.y) * ratio;
+        mapCam.scale = ns;
+        applyMapTransform();
+      });
 
-      $("#zoomInBtn").addEventListener("click", () => { mapCam.scale = Math.min(3.2, mapCam.scale * 1.25); applyMapTransform(); });
-      $("#zoomOutBtn").addEventListener("click", () => { mapCam.scale = Math.max(0.6, mapCam.scale * 0.8); applyMapTransform(); });
-      $("#zoomResetBtn").addEventListener("click", () => fitMap(state.mapFilter));
-      window.addEventListener("resize", () => { if (state.tab === "map" && state.mapMode === "plush") layoutPlushPins(); });
+      $("#zoomInBtn").addEventListener("click", () => {
+        if (state.mapMode === "leaflet" && leafletMap) { leafletMap.zoomIn(); return; }
+        mapCam.scale = Math.min(MAX_SCALE, mapCam.scale * 1.3); applyMapTransform();
+      });
+      $("#zoomOutBtn").addEventListener("click", () => {
+        if (state.mapMode === "leaflet" && leafletMap) { leafletMap.zoomOut(); return; }
+        mapCam.scale = Math.max(MIN_SCALE, mapCam.scale * 0.77); applyMapTransform();
+      });
+      $("#zoomResetBtn").addEventListener("click", () => {
+        if (state.mapMode === "leaflet") { renderLeaflet(); return; }
+        fitMap(state.mapFilter);
+      });
+      window.addEventListener("resize", () => { if (state.tab === "map" && state.mapMode === "plush") fitMap(state.mapFilter); });
     }
 
     function renderLeaflet() {
@@ -1702,9 +1764,10 @@
       $("#leafletOfflineNote").hidden = navigator.onLine;
       if (!window.L) { toast("真实地图组件未加载，请用毛毡图"); return; }
       if (!leafletMap) {
-        leafletMap = L.map(wrap, { zoomControl: false, attributionControl: true }).setView([38.4045, -122.9482], 11);
-        L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-          maxZoom: 18, attribution: "&copy; OpenStreetMap &copy; CARTO"
+        leafletMap = L.map(wrap, { zoomControl: false, attributionControl: true, zoomSnap: 0.5, zoomDelta: 0.5 }).setView([38.4045, -122.9482], 11);
+        leafletMap.attributionControl.setPrefix("Leaflet");
+        L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {
+          maxZoom: 18, attribution: "Tiles &copy; Esri"
         }).addTo(leafletMap);
         leafletLayer = L.layerGroup().addTo(leafletMap);
       }
@@ -1714,9 +1777,14 @@
       items.forEach(it => {
         bounds.push([it.lat, it.lng]);
         const col = it.isCabin ? "#FF385C" : (picks[it.id] === "want" ? "#15803D" : "#1F1D1A");
+        const flipLeft = it.isCabin || it.id === "occidental_village" || it.id === "dawnranch" || it.id === "timbercove";
+        const ldy = it.id === "santarosa_dt" ? -6 : (it.id === "sebastopol_town" ? -4 : (it.id === "sebastopol_food" ? 9 : 0));
+        const dot = `<span style="width:${it.isCabin ? 14 : 11}px;height:${it.isCabin ? 14 : 11}px;border-radius:50%;background:${col};border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35);flex-shrink:0"></span>`;
+        const lbl = `<span style="font-size:12px;font-weight:750;color:${it.isCabin ? "#FF385C" : "#1F1D1A"};text-shadow:0 0 5px #fff,0 1px 0 #fff,0 -1px 0 #fff,1px 0 0 #fff,-1px 0 0 #fff${ldy ? `;transform:translateY(${ldy}px)` : ""}">${esc(it.short || it.name)}</span>`;
+        const tf = flipLeft ? "translate(calc(-100% + 6px),-50%)" : "translate(-6px,-50%)";
         const icon = L.divIcon({
           className: "",
-          html: `<div style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap;transform:translate(-7px,-50%)"><span style="width:${it.isCabin ? 14 : 11}px;height:${it.isCabin ? 14 : 11}px;border-radius:50%;background:${col};border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35)"></span><span style="font-size:12px;font-weight:750;color:#1F1D1A;text-shadow:0 0 4px #fff,0 1px 0 #fff,0 -1px 0 #fff,1px 0 0 #fff,-1px 0 0 #fff">${esc(it.short || it.name)}</span></div>`,
+          html: `<div style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap;transform:${tf}">${flipLeft ? lbl + dot : dot + lbl}</div>`,
           iconSize: [0, 0]
         });
         L.marker([it.lat, it.lng], { icon }).addTo(leafletLayer).on("click", () => {
@@ -1729,12 +1797,14 @@
       }
       setTimeout(() => {
         leafletMap.invalidateSize();
-        if (bounds.length >= 2) leafletMap.fitBounds(bounds, { paddingTopLeft: [40, 80], paddingBottomRight: [40, 210], maxZoom: 12 });
+        const isDesk = window.innerWidth >= 1120;
+        if (bounds.length >= 2) leafletMap.fitBounds(bounds, { paddingTopLeft: [24, 68], paddingBottomRight: [24, isDesk ? 96 : 186], maxZoom: 13 });
       }, 60);
     }
 
     function renderMapSheet() {
       const sheet = $("#mapSheet");
+      sheet.classList.remove("is-collapsed");
       const sel = state.mapSelected;
       if (sel === "joy_woods") {
         sheet.innerHTML = `
@@ -1785,15 +1855,28 @@
       const title = state.mapFilter === "near" ? "木屋 30 分钟内（不折腾首选）"
         : state.mapFilter === "all" ? "全部 17 组（点任意地标看图）"
           : getDayMeta(state.mapFilter).date + " · " + getDayMeta(state.mapFilter).title;
+      const collapsed = !!state.mapSheetCollapsed;
+      sheet.classList.toggle("is-collapsed", collapsed);
       sheet.innerHTML = `
         <div class="ms-head">
-          <div><h2 class="ms-title">${esc(title)}</h2><p class="ms-sub">共 ${items.length} 处 · 双指或点右上角可缩放拖拽</p></div>
-          ${isDay && state.mapMode === "plush" ? `<button type="button" class="ms-play" id="msPlayBtn">▶ 播放轨迹</button>` : ""}
+          <div style="min-width:0"><h2 class="ms-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(title)}</h2><p class="ms-sub" style="margin-top:1px">${collapsed ? "点展开查看列表 · 双指缩放" : `共 ${items.length} 处 · 双指或双击缩放`}</p></div>
+          <div class="ms-head-acts">
+            ${isDay && state.mapMode === "plush" && !collapsed ? `<button type="button" class="ms-play" id="msPlayBtn">▶ 播放</button>` : ""}
+            <button type="button" class="ms-play" id="msToggleCol" aria-expanded="${!collapsed}">${collapsed ? "展开" : "收起"}</button>
+          </div>
         </div>
-        <div class="ms-pills">
-          ${items.map(it => `<button type="button" class="chip" data-ms-pick="${it.id}">${it.stepNum ? it.stepNum + " · " : ""}${esc(it.short || it.name)} ${it.driveMin}分</button>`).join("")}
+        <div class="ms-body">
+          <div class="ms-pills">
+            ${items.map(it => `<button type="button" class="chip" data-ms-pick="${it.id}">${it.stepNum ? it.stepNum + " · " : ""}${esc(it.short || it.name)} ${it.driveMin}分</button>`).join("")}
+          </div>
         </div>
       `;
+      $("#msToggleCol").addEventListener("click", () => {
+        state.mapSheetCollapsed = !state.mapSheetCollapsed;
+        saveState();
+        renderMapSheet();
+        if (state.mapMode === "plush") requestAnimationFrame(() => fitMap(state.mapFilter));
+      });
       const play = $("#msPlayBtn");
       if (play) play.addEventListener("click", playRoute);
       sheet.querySelectorAll("[data-ms-pick]").forEach(b => b.addEventListener("click", () => {
@@ -1826,18 +1909,18 @@
       const isPlush = state.mapMode === "plush";
       $("#mapModeBtn").textContent = isPlush ? "真实路网" : "毛毡图";
       $("#mapStage").hidden = !isPlush;
-      $("#plushCtrls").hidden = !isPlush;
+      $("#plushCtrls").hidden = false;
       $("#leafletWrap").hidden = isPlush;
       $("#leafletOfflineNote").hidden = isPlush || navigator.onLine;
 
+      renderMapSheet();
       if (isPlush) {
         renderPlushPins();
-        if (refit) fitMap(state.mapFilter);
+        if (refit) requestAnimationFrame(() => fitMap(state.mapFilter));
         else layoutPlushPins();
       } else {
         renderLeaflet();
       }
-      renderMapSheet();
     }
 
     // ==================== MODAL SHEET & LIGHTBOX ====================
@@ -2120,7 +2203,7 @@
     syncOnline();
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("sw.js?v=v4").catch(() => {});
+      navigator.serviceWorker.register("sw.js?v=v5").catch(() => {});
       navigator.serviceWorker.addEventListener("message", e => {
         if (!e.data) return;
         const bar = $("#pwaBar"), txt = $("#pwaTxt"), btn = $("#cacheBtn");
@@ -2142,11 +2225,16 @@
       if (!h) return;
       const params = new URLSearchParams(h);
       const sid = params.get("spot");
-      if (sid && SPOT_MAP[sid]) openSpotSheet(SPOT_MAP[sid]);
-      else if (params.get("view") === "rank" || params.get("view") === "all") switchTab("explore");
+      const v = params.get("view");
+      if (v === "map") {
+        const mf = params.get("mf");
+        if (mf && ["near", "all", "fri", "sat", "sun"].includes(mf)) state.mapFilter = mf;
+        switchTab("map");
+      } else if (sid && SPOT_MAP[sid]) openSpotSheet(SPOT_MAP[sid]);
+      else if (v === "rank" || v === "all") switchTab("explore");
     }
 
-    fetch("data/spots.json?v=v4")
+    fetch("data/spots.json?v=v5")
       .then(r => r.json())
       .then(data => {
         DATA = data;
