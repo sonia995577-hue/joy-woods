@@ -10,9 +10,9 @@
   <meta name="apple-mobile-web-app-title" content="Joy Woods" />
   <meta name="theme-color" content="#FFFFFF" />
   <title>Joy Woods · 周末木屋伴侣</title>
-  <link rel="manifest" href="manifest.webmanifest?v=v7" />
-  <link rel="apple-touch-icon" sizes="180x180" href="art/apple-touch-icon.png?v=v7" />
-  <link rel="icon" type="image/png" sizes="192x192" href="art/icon-192.png?v=v7" />
+  <link rel="manifest" href="manifest.webmanifest?v=v8" />
+  <link rel="apple-touch-icon" sizes="180x180" href="art/apple-touch-icon.png?v=v8" />
+  <link rel="icon" type="image/png" sizes="192x192" href="art/icon-192.png?v=v8" />
   <link rel="stylesheet" href="lib/leaflet.css" />
   <style>
     :root {
@@ -688,7 +688,7 @@
         <div class="offline-banner" role="status">已进入离线模式 · 行程、毛毡地图与入住指南照常可用</div>
 
         <div class="hero-wrap">
-          <img class="hero-img" src="art/hero_diorama.webp?v=v7" alt="Joy Woods 红木林木屋与海岸微缩毛毡模型" />
+          <img class="hero-img" src="art/hero_diorama.webp?v=v8" alt="Joy Woods 红木林木屋与海岸微缩毛毡模型" />
         </div>
 
         <div class="spine-list" id="dayCards"></div>
@@ -760,7 +760,7 @@
 
     <div class="map-stage" id="mapStage">
       <div class="map-world" id="mapWorld">
-        <img src="art/map_sonoma.webp?v=v7" alt="Sonoma 与北湾海岸红木林毛毡地图" />
+        <img src="art/map_sonoma.webp?v=v8" alt="Sonoma 与北湾海岸红木林毛毡地图" />
         <svg class="map-svg" id="mapSvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
       </div>
       <div class="map-pins" id="mapPins"></div>
@@ -922,7 +922,7 @@
         stops: [
           { time: "08:30", title: "起床洗漱 · 收拾行李", tag: "唯一早起", wx: "室外约 4~7°C", hard: true, cabin: true, spotId: "joy_woods", note: "周日 10:00 固定退房，4 人错峰洗漱收拾。" },
           { time: "10:00", title: "Joy Woods 固定退房", tag: "不可延迟", wx: "约 7~9°C · 阴", hard: true, cabin: true, spotId: "joy_woods", note: "启动洗碗机、垃圾扣紧放车道顶室外桶（防浣熊）、别拆床单。" },
-          { time: "10:15", title: "Sebastopol 农夫市集 / 咖啡", tag: "约 15 分", wx: "约 9~12°C · 多云", spotId: "sebastopol_town", thumb: "./joy_woods_spots_assets/retro_2.jpg", note: "若没下雨可逛周日农夫市集、The Barlow 与 11:00 HEAD WEST 收官手作市集（户外遇雨查公告）；下雨直接进 Retrograde 喝咖啡或跳过南下。" },
+          { time: "10:15", title: "Sebastopol 农夫市集 / 咖啡", tag: "约 15 分", wx: "约 9~12°C · 多云", spotId: "sebastopol_town", thumb: "./joy_woods_spots_assets/retro_2.jpg", note: "若没下雨可逛周日农夫市集、The Barlow 与 11:00 HEAD WEST 收官手作市集（户外遇雨查公告）；下雨直接进 Retrograde 喝咖啡或跳过南下。电车可在镇上 Tesla Supercharger 补电（780 Gravenstein Hwy N，12 桩 24 小时），逛市集喝咖啡的工夫就充好了。" },
           { time: "12:00", title: "Khom Loi / Ramen Gaijin（可选）", tag: "同镇顺路", wx: "约 11~13°C · 可能有雨", spotId: "sebastopol_food", thumb: "./joy_woods_spots_assets/khom_1.webp", note: "Khom Loi（12:00~21:00）或 Ramen Gaijin（拉面记得去溏心蛋）；也可留着肚子去 Marin 吃。" },
           { time: "13:30", title: "Marin Country Mart 收尾", tag: "US-101 必经", wx: "约 12~16°C · 阴有小雨", spotId: "marinmart", note: "比去 Healdsburg 少开约 45 分钟回头路！逛完精品买手店直接回南湾。" }
         ]
@@ -931,7 +931,7 @@
 
     const FRI_STOPS = [
       { time: "14:00", title: "南湾出发", tag: "约 2~2.5 小时", wx: "沿途约 13~16°C · 多云间晴", note: "周五下午易堵车，尽量赶在 16:53 日落前进山（提前下好离线地图）。" },
-      { time: "16:00", title: "确认地址与门锁码", tag: "必做", wx: "约 10~12°C", hard: true, spotId: "sebastopol_town", note: "进山树林信号极弱，请在镇上有网处提前存好精确地址、离线地图与 Airbnb 订单页门锁码。" },
+      { time: "16:00", title: "确认地址与门锁码", tag: "必做", wx: "约 10~12°C", hard: true, spotId: "sebastopol_town", note: "进山树林信号极弱，请在镇上有网处提前存好精确地址、离线地图与 Airbnb 订单页门锁码。电车顺便在镇上 Tesla Supercharger 补电：780 Gravenstein Hwy N（12 桩 · 24 小时 · 购物中心停车场），充着电正好刷门锁码。" },
       { time: "16:15", title: "Altamont 杂货店补给", tag: "距木屋 4 分", wx: "约 9~11°C", spotId: "occidental_village", thumb: "./joy_woods_spots_assets/altamont_1.jpg", note: "周五六 09:00~19:30。买烤鸡、沙拉、饮料，补齐周六早餐与夜宵（不吃蛋注意挑无蛋款）。" },
       { time: "16:30", title: "入住 Joy Woods 木屋", tag: "16:00 起", wx: "室内暖气 · 室外约 8~10°C", cabin: true, spotId: "joy_woods", note: "打开楼梯旁北墙 Nest 暖气（整栋都能吹暖，无需用壁炉），连 Wi-Fi 并开 Wi-Fi Calling。" },
       { time: "18:30", title: "Khom Loi 泰餐或木屋晚餐", tag: "可选 15 分", wx: "约 5~7°C · 夜间偏冷", spotId: "sebastopol_food", thumb: "./joy_woods_spots_assets/khom_1.webp", note: "不想自己做可去 Sebastopol 吃入围的 Khom Loi（12:00~21:00，致电 (707) 329-6917 订位或买外卖）。提醒：屋里壁炉、木炉与蜡烛禁用。" }
@@ -949,6 +949,11 @@
         { k: "退房", v: "周日 12/20 · 10:00 固定" },
         { k: "区域与车位", v: "Occidental（私人车道可停 4 车）", wide: true },
         { k: "精确地址与密码", v: "为保护隐私未写入公开网页，请以你自己的 Airbnb 订单页指南为准", wide: true }
+      ]},
+      { status: "ok", badge: "随时可充 · 无需预约", title: "Tesla Supercharger（Sebastopol）", copyLabel: "复制地址", copyVal: "780 Gravenstein Hwy N, Sebastopol, CA 95472", cells: [
+        { k: "车程", v: "距木屋约 15 分钟（进出顺路）" },
+        { k: "充电桩", v: "12 桩 · 24 小时开放" },
+        { k: "备注", v: "在购物中心停车场，周五进山前或周日逛市集时顺路补电；出发前在 Tesla App 确认空位", wide: true }
       ]},
       { status: "warn", badge: "周五晚想吃建议致电", title: "Khom Loi（Sebastopol）", copyLabel: "复制电话", copyVal: "(707) 329-6917", cells: [
         { k: "车程", v: "约 15 分钟" },
@@ -1068,13 +1073,13 @@
     }
 
     function getDayMeta(dayKey) {
-      if (dayKey === "fri") return { key: "fri", num: "DAY 1", date: "12/18 周五", place: "入住", title: "进山入住 · 暖气晚餐", drive: "约 2~2.5h", wx: "4~16°C · 多云间晴 · 16:53 落", outfit: "薄打底 + 毛衣/抓绒 + 保暖外套；傍晚 17:00 后山里降温快，进屋备好厚袜子和室内拖鞋。", icon: "art/ico_cabin.webp?v=v7", summary: "16:15 买补给 · 16:30 入住 · 18:30 Khom Loi 或宅屋", sub: "穿毛衣加保暖外套 · 夜间 4~7°C", cabinTag: "16:00 入住" };
+      if (dayKey === "fri") return { key: "fri", num: "DAY 1", date: "12/18 周五", place: "入住", title: "进山入住 · 暖气晚餐", drive: "约 2~2.5h", wx: "4~16°C · 多云间晴 · 16:53 落", outfit: "薄打底 + 毛衣/抓绒 + 保暖外套；傍晚 17:00 后山里降温快，进屋备好厚袜子和室内拖鞋。", icon: "art/ico_cabin.webp?v=v8", summary: "16:15 买补给 · 16:30 入住 · 18:30 Khom Loi 或宅屋", sub: "穿毛衣加保暖外套 · 夜间 4~7°C", cabinTag: "16:00 入住" };
       if (dayKey === "sat") {
         const p = SAT_PRESETS[state.satPreset] || SAT_PRESETS.sunset;
-        return { key: "sat", num: "DAY 2", date: "12/19 周六", place: "日落", title: p.title, drive: p.driveSummary, wx: "木屋 4~16°C · 海边 8~17°C · 多云", outfit: p.outfit, icon: "art/ico_pastel.webp?v=v7", summary: p.summary, sub: "洋葱三层 + 防风外套围巾", cabinTag: "16:53 日落", focus: true };
+        return { key: "sat", num: "DAY 2", date: "12/19 周六", place: "日落", title: p.title, drive: p.driveSummary, wx: "木屋 4~16°C · 海边 8~17°C · 多云", outfit: p.outfit, icon: "art/ico_pastel.webp?v=v8", summary: p.summary, sub: "洋葱三层 + 防风外套围巾", cabinTag: "16:53 日落", focus: true };
       }
       const p = SUN_PRESETS[state.sunPreset] || SUN_PRESETS.healdsburg;
-      return { key: "sun", num: "DAY 3", date: "12/20 周日", place: "回南湾", title: p.title, drive: p.driveSummary, wx: "4~13°C（Marin 6~16°C）· 可能有雨", outfit: p.outfit, icon: "art/ico_market.webp?v=v7", summary: p.summary, sub: "带防泼水外套 + 折叠伞", cabinTag: "10:00 退房" };
+      return { key: "sun", num: "DAY 3", date: "12/20 周日", place: "回南湾", title: p.title, drive: p.driveSummary, wx: "4~13°C（Marin 6~16°C）· 可能有雨", outfit: p.outfit, icon: "art/ico_market.webp?v=v8", summary: p.summary, sub: "带防泼水外套 + 折叠伞", cabinTag: "10:00 退房" };
     }
 
     // ==================== RENDER: TRIPS ====================
@@ -1439,6 +1444,10 @@
           <div class="guide-card">
             <h2 class="guide-title">周五 16:00 入住与信号</h2>
             <p class="guide-text">4 位门锁密码在周五 16:00 整才解锁，进 Joy Rd 树林后几乎没手机信号。务必 16:00 先在 Sebastopol 或 Occidental 镇上有网处截屏密码，进屋立刻连 Wi-Fi 并打开手机 <strong>Wi-Fi Calling</strong>。</p>
+          </div>
+          <div class="guide-card">
+            <h2 class="guide-title">电车充电 · Sebastopol Supercharger</h2>
+            <p class="guide-text">木屋附近没有快充，最近的在 Sebastopol 镇上（约 15 分钟，进出都顺路）：<strong>Tesla Supercharger，780 Gravenstein Hwy N, Sebastopol, CA 95472</strong>，12 个充电桩、24 小时开放，在购物中心停车场。周五进山前或周日退房后逛市集时顺路补电最省事；出发前在 Tesla App 里确认一下空位。</p>
           </div>
           <div class="guide-card">
             <h2 class="guide-title">周日 10:00 退房核对（固定不可延迟）</h2>
@@ -2302,7 +2311,7 @@
     syncOnline();
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("sw.js?v=v7").catch(() => {});
+      navigator.serviceWorker.register("sw.js?v=v8").catch(() => {});
       navigator.serviceWorker.addEventListener("message", e => {
         if (!e.data) return;
         const bar = $("#pwaBar"), txt = $("#pwaTxt"), btn = $("#cacheBtn");
@@ -2333,7 +2342,7 @@
       else if (v === "rank" || v === "all") switchTab("explore");
     }
 
-    fetch("data/spots.json?v=v7")
+    fetch("data/spots.json?v=v8")
       .then(r => r.json())
       .then(data => {
         DATA = data;
