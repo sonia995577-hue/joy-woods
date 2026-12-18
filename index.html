@@ -10,9 +10,9 @@
   <meta name="apple-mobile-web-app-title" content="Joy Woods" />
   <meta name="theme-color" content="#FFFFFF" />
   <title>Joy Woods · 周末木屋伴侣</title>
-  <link rel="manifest" href="manifest.webmanifest?v=v8" />
-  <link rel="apple-touch-icon" sizes="180x180" href="art/apple-touch-icon.png?v=v8" />
-  <link rel="icon" type="image/png" sizes="192x192" href="art/icon-192.png?v=v8" />
+  <link rel="manifest" href="manifest.webmanifest?v=v9" />
+  <link rel="apple-touch-icon" sizes="180x180" href="art/apple-touch-icon.png?v=v9" />
+  <link rel="icon" type="image/png" sizes="192x192" href="art/icon-192.png?v=v9" />
   <link rel="stylesheet" href="lib/leaflet.css" />
   <style>
     :root {
@@ -241,6 +241,14 @@
     .stop-card.is-cabin { background: var(--surface-pass); border-color: #E8E3D9; }
     .stop-card:hover { background: var(--surface-2); }
     .stop-card:active { transform: scale(0.985); }
+    .st-nav {
+      display: inline-flex; align-items: center; gap: 4px; margin-top: 8px;
+      padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+      color: #FFFFFF; background: var(--accent); text-decoration: none;
+    }
+    .st-nav:active { transform: scale(0.96); }
+    .pass-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    a.pass-copy { text-decoration: none; display: inline-flex; align-items: center; }
     .st-time { width: 48px; flex-shrink: 0; font-size: 13px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; padding-top: 2px; }
     .stop-card.is-cabin .st-time { color: var(--ok); }
     .st-body { flex: 1; min-width: 0; }
@@ -688,7 +696,7 @@
         <div class="offline-banner" role="status">已进入离线模式 · 行程、毛毡地图与入住指南照常可用</div>
 
         <div class="hero-wrap">
-          <img class="hero-img" src="art/hero_diorama.webp?v=v8" alt="Joy Woods 红木林木屋与海岸微缩毛毡模型" />
+          <img class="hero-img" src="art/hero_diorama.webp?v=v9" alt="Joy Woods 红木林木屋与海岸微缩毛毡模型" />
         </div>
 
         <div class="spine-list" id="dayCards"></div>
@@ -760,7 +768,7 @@
 
     <div class="map-stage" id="mapStage">
       <div class="map-world" id="mapWorld">
-        <img src="art/map_sonoma.webp?v=v8" alt="Sonoma 与北湾海岸红木林毛毡地图" />
+        <img src="art/map_sonoma.webp?v=v9" alt="Sonoma 与北湾海岸红木林毛毡地图" />
         <svg class="map-svg" id="mapSvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
       </div>
       <div class="map-pins" id="mapPins"></div>
@@ -944,38 +952,38 @@
     ];
 
     const BOOKINGS = [
-      { status: "ok", badge: "已确认 · 4 人独享", title: "Joy Woods 木屋", copyLabel: "复制时间", copyVal: "Joy Woods：周五 12/18 16:00 入住，周日 12/20 10:00 退房", cells: [
+      { status: "ok", badge: "已确认 · 4 人独享", title: "Joy Woods 木屋", nav: "Occidental, CA 95465", copyLabel: "复制时间", copyVal: "Joy Woods：周五 12/18 16:00 入住，周日 12/20 10:00 退房", cells: [
         { k: "入住", v: "周五 12/18 · 16:00 后" },
         { k: "退房", v: "周日 12/20 · 10:00 固定" },
         { k: "区域与车位", v: "Occidental（私人车道可停 4 车）", wide: true },
         { k: "精确地址与密码", v: "为保护隐私未写入公开网页，请以你自己的 Airbnb 订单页指南为准", wide: true }
       ]},
-      { status: "ok", badge: "随时可充 · 无需预约", title: "Tesla Supercharger（Sebastopol）", copyLabel: "复制地址", copyVal: "780 Gravenstein Hwy N, Sebastopol, CA 95472", cells: [
+      { status: "ok", badge: "随时可充 · 无需预约", title: "Tesla Supercharger（Sebastopol）", nav: "780 Gravenstein Hwy N, Sebastopol, CA 95472", copyLabel: "复制地址", copyVal: "780 Gravenstein Hwy N, Sebastopol, CA 95472", cells: [
         { k: "车程", v: "距木屋约 15 分钟（进出顺路）" },
         { k: "充电桩", v: "12 桩 · 24 小时开放" },
         { k: "备注", v: "在购物中心停车场，周五进山前或周日逛市集时顺路补电；出发前在 Tesla App 确认空位", wide: true }
       ]},
-      { status: "warn", badge: "周五晚想吃建议致电", title: "Khom Loi（Sebastopol）", copyLabel: "复制电话", copyVal: "(707) 329-6917", cells: [
+      { status: "warn", badge: "周五晚想吃建议致电", title: "Khom Loi（Sebastopol）", nav: "Khom Loi, Sebastopol, CA", copyLabel: "复制电话", copyVal: "(707) 329-6917", cells: [
         { k: "车程", v: "约 15 分钟" },
         { k: "营业", v: "五~日 12:00~21:00（HH 15~17）" },
         { k: "预约提醒", v: "近期 Resy 网页偶发故障，4 人建议直接致电 (707) 329-6917 订位或买外卖", wide: true }
       ]},
-      { status: "warn", badge: "周六 17:40 · 建议先确认", title: "Dawn Ranch · The Lodge", copyLabel: "复制电话", copyVal: "(707) 869-2023", cells: [
+      { status: "warn", badge: "周六 17:40 · 建议先确认", title: "Dawn Ranch · The Lodge", nav: "Dawn Ranch, Guerneville, CA", copyLabel: "复制电话", copyVal: "(707) 869-2023", cells: [
         { k: "车程", v: "约 20 分钟（Guerneville）" },
         { k: "周六晚间", v: "官网写 17:00~20:30（另可问 16:00 HH）" },
         { k: "预约提醒", v: "走 OpenTable 或致电 (707) 869-2023。正餐套餐含费约 $216/人须提前备注去蛋；Lounge 吧台单点更易避蛋", wide: true }
       ]},
-      { status: "ok", badge: "周日白天免预约", title: "Troubadour（Healdsburg）", copyLabel: "复制电话", copyVal: "(707) 756-3972", cells: [
+      { status: "ok", badge: "周日白天免预约", title: "Troubadour（Healdsburg）", nav: "Troubadour, Healdsburg, CA", copyLabel: "复制电话", copyVal: "(707) 756-3972", cells: [
         { k: "车程", v: "约 38 分钟（广场 381 号）" },
         { k: "白天三明治", v: "周六日 09:00~15:00（仅 Walk-in）" },
         { k: "备注", v: "就在 Yasuko 古董和服店隔壁；若改吃晚间米一套餐须提前致电 (707) 756-3972 预订", wide: true }
       ]},
-      { status: "warn", badge: "若去须立刻致电", title: "Osmosis 日式酵素浴", copyLabel: "复制电话", copyVal: "(707) 823-8231", cells: [
+      { status: "warn", badge: "若去须立刻致电", title: "Osmosis 日式酵素浴", nav: "Osmosis Day Spa Sanctuary, Freestone, CA", copyLabel: "复制电话", copyVal: "(707) 823-8231", cells: [
         { k: "车程", v: "约 8 分钟（Freestone）" },
         { k: "参考价", v: "周六日酵素浴 $130 / 按摩 $230" },
         { k: "预约方式", v: "48 小时内须致电 (707) 823-8231 确认空位（每日 09:00~21:00）", wide: true }
       ]},
-      { status: "warn", badge: "看日落备选酒吧", title: "River's End（Jenner）", copyLabel: "复制电话", copyVal: "(707) 865-2484", cells: [
+      { status: "warn", badge: "看日落备选酒吧", title: "River's End（Jenner）", nav: "Rivers End Restaurant, Jenner, CA", copyLabel: "复制电话", copyVal: "(707) 865-2484", cells: [
         { k: "车程", v: "约 26 分钟（悬崖入海口）" },
         { k: "酒吧开门", v: "周六 16:30（日落 16:53）" },
         { k: "备注", v: "海边风大或太冷时的室内看日落备选，出发前可致电 (707) 865-2484 确认", wide: true }
@@ -1073,13 +1081,13 @@
     }
 
     function getDayMeta(dayKey) {
-      if (dayKey === "fri") return { key: "fri", num: "DAY 1", date: "12/18 周五", place: "入住", title: "进山入住 · 暖气晚餐", drive: "约 2~2.5h", wx: "4~16°C · 多云间晴 · 16:53 落", outfit: "薄打底 + 毛衣/抓绒 + 保暖外套；傍晚 17:00 后山里降温快，进屋备好厚袜子和室内拖鞋。", icon: "art/ico_cabin.webp?v=v8", summary: "16:15 买补给 · 16:30 入住 · 18:30 Khom Loi 或宅屋", sub: "穿毛衣加保暖外套 · 夜间 4~7°C", cabinTag: "16:00 入住" };
+      if (dayKey === "fri") return { key: "fri", num: "DAY 1", date: "12/18 周五", place: "入住", title: "进山入住 · 暖气晚餐", drive: "约 2~2.5h", wx: "4~16°C · 多云间晴 · 16:53 落", outfit: "薄打底 + 毛衣/抓绒 + 保暖外套；傍晚 17:00 后山里降温快，进屋备好厚袜子和室内拖鞋。", icon: "art/ico_cabin.webp?v=v9", summary: "16:15 买补给 · 16:30 入住 · 18:30 Khom Loi 或宅屋", sub: "穿毛衣加保暖外套 · 夜间 4~7°C", cabinTag: "16:00 入住" };
       if (dayKey === "sat") {
         const p = SAT_PRESETS[state.satPreset] || SAT_PRESETS.sunset;
-        return { key: "sat", num: "DAY 2", date: "12/19 周六", place: "日落", title: p.title, drive: p.driveSummary, wx: "木屋 4~16°C · 海边 8~17°C · 多云", outfit: p.outfit, icon: "art/ico_pastel.webp?v=v8", summary: p.summary, sub: "洋葱三层 + 防风外套围巾", cabinTag: "16:53 日落", focus: true };
+        return { key: "sat", num: "DAY 2", date: "12/19 周六", place: "日落", title: p.title, drive: p.driveSummary, wx: "木屋 4~16°C · 海边 8~17°C · 多云", outfit: p.outfit, icon: "art/ico_pastel.webp?v=v9", summary: p.summary, sub: "洋葱三层 + 防风外套围巾", cabinTag: "16:53 日落", focus: true };
       }
       const p = SUN_PRESETS[state.sunPreset] || SUN_PRESETS.healdsburg;
-      return { key: "sun", num: "DAY 3", date: "12/20 周日", place: "回南湾", title: p.title, drive: p.driveSummary, wx: "4~13°C（Marin 6~16°C）· 可能有雨", outfit: p.outfit, icon: "art/ico_market.webp?v=v8", summary: p.summary, sub: "带防泼水外套 + 折叠伞", cabinTag: "10:00 退房" };
+      return { key: "sun", num: "DAY 3", date: "12/20 周日", place: "回南湾", title: p.title, drive: p.driveSummary, wx: "4~13°C（Marin 6~16°C）· 可能有雨", outfit: p.outfit, icon: "art/ico_market.webp?v=v9", summary: p.summary, sub: "带防泼水外套 + 折叠伞", cabinTag: "10:00 退房" };
     }
 
     // ==================== RENDER: TRIPS ====================
@@ -1146,8 +1154,16 @@
         const sp = st.spotId && SPOT_MAP[st.spotId];
         const imgSrc = st.noThumb ? "" : (st.thumb || (sp && sp.photos && sp.photos[0] ? sp.photos[0].src : ""));
         const thumb = imgSrc ? `<img class="st-thumb" src="${esc(imgSrc)}" alt="" loading="lazy" />` : "";
+        let geo = null;
+        if (st.venueId && VENUE_MAP[st.venueId]) {
+          const v = VENUE_MAP[st.venueId];
+          const c = SPOT_MAP[v.cluster] || DATA.cabin;
+          geo = { q: v.q, lat: c.lat, lng: c.lng };
+        } else if (st.spotId === "joy_woods") geo = DATA.cabin;
+        else if (sp) geo = sp;
+        const navBtn = geo ? `<a class="st-nav" href="${navUrls(geo).apple}" target="_blank" rel="noopener" aria-label="导航到 ${esc(st.title)}">一键导航 ↗</a>` : "";
         return `
-          <button type="button" class="stop-card ${st.cabin ? "is-cabin" : ""}" data-stop-idx="${idx}" aria-haspopup="dialog">
+          <div class="stop-card ${st.cabin ? "is-cabin" : ""}" data-stop-idx="${idx}" role="button" tabindex="0" aria-haspopup="dialog">
             <span class="st-time">${esc(st.time)}</span>
             <span class="st-body">
               <span class="st-top">
@@ -1156,9 +1172,10 @@
               </span>
               ${st.wx ? `<span class="st-wx">${esc(st.wx)}</span>` : ""}
               <p class="st-note">${esc(st.note)}</p>
+              ${navBtn}
             </span>
             ${thumb}
-          </button>
+          </div>
         `;
       }).join("");
 
@@ -1205,7 +1222,8 @@
       el.querySelectorAll("[data-sun]").forEach(b => b.addEventListener("click", () => {
         state.sunPreset = b.dataset.sun; saveState(); renderDayDetail("sun"); renderDayCards();
       }));
-      el.querySelectorAll("[data-stop-idx]").forEach(b => b.addEventListener("click", () => {
+      el.querySelectorAll("[data-stop-idx]").forEach(b => b.addEventListener("click", (e) => {
+        if (e.target.closest("a")) return;
         const st = stops[Number(b.dataset.stopIdx)];
         if (st.spotId === "joy_woods") openCabinSheet();
         else if (st.venueId && VENUE_MAP[st.venueId]) openVenueSheet(VENUE_MAP[st.venueId], st.extraIdx != null ? { dayKey, extraIdx: st.extraIdx } : null);
@@ -1285,7 +1303,8 @@
               <button type="button" class="mini-btn want" data-pk="${s.id}:want" aria-pressed="${pk === "want"}">想去 ✓</button>
               <button type="button" class="mini-btn maybe" data-pk="${s.id}:maybe" aria-pressed="${pk === "maybe"}">备选</button>
               <button type="button" class="mini-btn skip" data-pk="${s.id}:skip" aria-pressed="${pk === "skip"}">跳过</button>
-              <button type="button" class="mini-btn detail" data-open-spot="${s.id}" aria-haspopup="dialog">看图与导航</button>
+              <button type="button" class="mini-btn detail" data-open-spot="${s.id}" aria-haspopup="dialog">看图</button>
+              <a class="mini-btn detail" href="${navUrls(s).apple}" target="_blank" rel="noopener">导航 ↗</a>
             </div>
           </div>
         </article>
@@ -1408,7 +1427,10 @@
         <div class="pass-card ${b.status === "warn" ? "is-warn" : ""}">
           <div class="pass-head">
             <span class="pass-badge">${esc(b.badge)} · ${esc(b.title)}</span>
-            <button type="button" class="pass-copy" data-bk-copy="${i}">${esc(b.copyLabel)}</button>
+            <span class="pass-actions">
+              ${b.nav ? `<a class="pass-copy" href="https://maps.apple.com/?q=${encodeURIComponent(b.nav)}" target="_blank" rel="noopener">导航 ↗</a>` : ""}
+              <button type="button" class="pass-copy" data-bk-copy="${i}">${esc(b.copyLabel)}</button>
+            </span>
           </div>
           <div class="pass-grid">
             ${b.cells.map(c => `<div class="pass-cell ${c.wide ? "wide" : ""}"><span class="pass-k">${esc(c.k)}</span><span class="pass-v">${esc(c.v)}</span></div>`).join("")}
@@ -2311,7 +2333,7 @@
     syncOnline();
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("sw.js?v=v8").catch(() => {});
+      navigator.serviceWorker.register("sw.js?v=v9").catch(() => {});
       navigator.serviceWorker.addEventListener("message", e => {
         if (!e.data) return;
         const bar = $("#pwaBar"), txt = $("#pwaTxt"), btn = $("#cacheBtn");
@@ -2342,7 +2364,7 @@
       else if (v === "rank" || v === "all") switchTab("explore");
     }
 
-    fetch("data/spots.json?v=v8")
+    fetch("data/spots.json?v=v9")
       .then(r => r.json())
       .then(data => {
         DATA = data;
