@@ -10,9 +10,9 @@
   <meta name="apple-mobile-web-app-title" content="Joy Woods" />
   <meta name="theme-color" content="#FFFFFF" />
   <title>Joy Woods · 周末木屋伴侣</title>
-  <link rel="manifest" href="manifest.webmanifest?v=v6" />
-  <link rel="apple-touch-icon" sizes="180x180" href="art/apple-touch-icon.png?v=v6" />
-  <link rel="icon" type="image/png" sizes="192x192" href="art/icon-192.png?v=v6" />
+  <link rel="manifest" href="manifest.webmanifest?v=v7" />
+  <link rel="apple-touch-icon" sizes="180x180" href="art/apple-touch-icon.png?v=v7" />
+  <link rel="icon" type="image/png" sizes="192x192" href="art/icon-192.png?v=v7" />
   <link rel="stylesheet" href="lib/leaflet.css" />
   <style>
     :root {
@@ -103,7 +103,9 @@
     .wx-cell { background: #FFFFFF; border-radius: 12px; padding: 8px 9px; border: 1px solid var(--line); }
     .wx-day { font-size: 12px; font-weight: 700; color: var(--ink); }
     .wx-temp { font-size: 13px; font-weight: 750; color: var(--ink); margin-top: 2px; font-variant-numeric: tabular-nums; }
-    .wx-meta { font-size: 12px; color: var(--ink-2); margin-top: 1px; }
+    .wx-meta { font-size: 12px; color: var(--ink-2); margin-top: 1px; line-height: 1.35; }
+    .wx-wear { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-2); line-height: 1.5; }
+    .wx-wear strong { color: var(--ink); }
 
     .offline-banner {
       display: none; margin: 10px 0; padding: 8px 12px; border-radius: 12px;
@@ -215,6 +217,19 @@
       font-size: 13px; font-weight: 650; margin-bottom: 14px;
     }
     .cabin-meter.is-warn { background: var(--surface-amber); color: var(--warn); }
+    .outfit-box {
+      padding: 11px 13px; border-radius: 14px; background: var(--surface-2);
+      border: 1px solid var(--line); font-size: 13px; color: var(--ink-2); line-height: 1.5;
+      margin-bottom: 14px;
+    }
+    .outfit-box strong { color: var(--ink); }
+    .st-wx {
+      display: inline-block; margin-top: 5px; font-size: 12px; font-weight: 600;
+      color: var(--ink-2); background: var(--surface-2); border-radius: 999px;
+      padding: 2px 8px; font-variant-numeric: tabular-nums;
+    }
+    .stop-card.is-cabin .st-wx { background: rgba(255, 255, 255, 0.72); }
+    .dc-wx { font-size: 12px; font-weight: 650; color: var(--ink-2); margin-top: 6px; font-variant-numeric: tabular-nums; }
 
     .stop-list { display: flex; flex-direction: column; gap: 10px; }
     .stop-card {
@@ -351,6 +366,7 @@
     .pass-copy {
       border: 1px solid #E2DDD4; background: #FFFFFF; border-radius: 999px;
       padding: 4px 10px; font-size: 12px; font-weight: 700; color: var(--ink); cursor: pointer;
+      white-space: nowrap; flex-shrink: 0;
     }
     .pass-copy.copied { background: var(--ok); border-color: var(--ok); color: #FFFFFF; }
     .pass-grid { padding: 12px 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
@@ -660,24 +676,25 @@
             <span class="info-drawer-title">本周末天气与进山提醒</span>
             <button type="button" class="info-drawer-close" id="wxCloseBtn">收起</button>
           </div>
-          <div>日落 <strong>16:53</strong> · Joy Rd 树林信号极弱，周五 <strong>16:00</strong> 务必先在镇上有网处截屏 4 位门锁密码再进山。</div>
+          <div>日落 <strong>16:53</strong> · 进山树林信号极弱，出发前请先在镇上有网处存好离线地图，精确地址与门锁码见 Airbnb 订单页。</div>
           <div class="wx-grid">
-            <div class="wx-cell"><div class="wx-day">周五 12/18</div><div class="wx-temp">4~15°C</div><div class="wx-meta">雨 5% · 入住</div></div>
-            <div class="wx-cell"><div class="wx-day">周六 12/19</div><div class="wx-temp">7~16°C</div><div class="wx-meta">晴 · 雨 6%</div></div>
-            <div class="wx-cell"><div class="wx-day">周日 12/20</div><div class="wx-temp">4~16°C</div><div class="wx-meta">午后雨 35~40%</div></div>
+            <div class="wx-cell"><div class="wx-day">周五 12/18</div><div class="wx-temp">4~16°C</div><div class="wx-meta">多云间晴 · 夜间偏冷</div></div>
+            <div class="wx-cell"><div class="wx-day">周六 12/19</div><div class="wx-temp">4~16°C</div><div class="wx-meta">多云干爽 · 海边 8~17°C</div></div>
+            <div class="wx-cell"><div class="wx-day">周日 12/20</div><div class="wx-temp">4~13°C</div><div class="wx-meta">午前/午后小雨</div></div>
           </div>
+          <div class="wx-wear"><strong>三天穿搭速记：</strong>周五六「薄打底 + 毛衣/抓绒 + 防风外套」，看海日落加<strong>围巾</strong>；周日记得带<strong>防泼水外套 + 折叠伞 + 耐湿平底鞋</strong>。</div>
         </div>
 
         <div class="offline-banner" role="status">已进入离线模式 · 行程、毛毡地图与入住指南照常可用</div>
 
         <div class="hero-wrap">
-          <img class="hero-img" src="art/hero_diorama.webp?v=v6" alt="Joy Woods 红木林木屋与海岸微缩毛毡模型" />
+          <img class="hero-img" src="art/hero_diorama.webp?v=v7" alt="Joy Woods 红木林木屋与海岸微缩毛毡模型" />
         </div>
 
         <div class="spine-list" id="dayCards"></div>
 
         <div class="home-note">
-          <strong>这趟核心节奏：10 点睡到自然醒，11 点才出门，多留时间给木屋。</strong> 点开周六可切 4 套宅屋方案（只有周日因 10:00 固定退房需要 08:30 错峰洗漱）。
+          <strong>本周末已敲定节奏：</strong>周六自然醒宅木屋，下午走「红木林 + 16:53 海边日落 + Dawn Ranch 烤壁炉」（点开可切换备选）；周日 10:00 退房去「Healdsburg 全室内圣诞市集」，返程顺路可停 Marin Country Mart。
         </div>
       </div>
 
@@ -743,7 +760,7 @@
 
     <div class="map-stage" id="mapStage">
       <div class="map-world" id="mapWorld">
-        <img src="art/map_sonoma.webp?v=v6" alt="Sonoma 与北湾海岸红木林毛毡地图" />
+        <img src="art/map_sonoma.webp?v=v7" alt="Sonoma 与北湾海岸红木林毛毡地图" />
         <svg class="map-svg" id="mapSvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
       </div>
       <div class="map-pins" id="mapPins"></div>
@@ -806,22 +823,58 @@
   (() => {
     "use strict";
     const PICKS_KEY = "joy_woods_picks_2026_12_16";
-    const APP_KEY = "joy_woods_app_state_v1";
+    const APP_KEY = "joy_woods_app_state_v7";
+    const PREV_APP_KEY = "joy_woods_app_state_v1";
     const MEMO_KEY = "joy_woods_local_memo_v1";
 
     const SAT_PRESETS = {
+      sunset: {
+        id: "sunset",
+        label: "主推 · 日落 + 壁炉",
+        title: "红木 · 日落 · 壁炉",
+        driveSummary: "约 70 分",
+        cabinHours: "上午 11:00~13:30 + 晚间宅屋",
+        summary: "13:30 红木林 · 16:53 海边日落 · 17:40 Dawn Ranch",
+        outfit: "洋葱式三层（薄打底 + 毛衣/抓绒 + 防风外套）+ 围巾（海边日落防风）+ 好走防滑运动鞋或平底鞋。晚上进 Dawn Ranch 脱掉外套穿毛衣刚好。",
+        stops: [
+          { time: "10:00", title: "自然醒 · 屋里吃早饭喝茶", tag: "不赶路", wx: "室外约 6~10°C · 室内暖气", cabin: true, spotId: "joy_woods", note: "睡到自然醒，吃屋里备好的早餐、泡热茶慢慢洗漱。" },
+          { time: "11:00", title: "宅木屋画画 / 可选 Osmosis", tag: "上午宅屋", wx: "约 10~14°C · 多云干爽", cabin: true, spotId: "joy_woods", note: "把上午留给木屋晒天窗、画色粉；如果约到了 8 分钟外的 Osmosis 酵素浴，也可灵活塞进这段。" },
+          { time: "13:30", title: "Armstrong 千年红木森林", tag: "约 25 分", wx: "约 11~14°C · 树荫偏凉湿", spotId: "armstrong", note: "走平缓 Pioneer Trail 约 1~1.5 小时（车进 $10 或园外免费走入，严禁采蘑菇）。想更省力可改去木屋门口 6 分钟的 Grove of Old Trees。" },
+          { time: "16:00", title: "Goat Rock & Jenner 海边日落", tag: "16:53 日落", wx: "约 10~12°C · 海风微凉 · 多云", hard: true, spotId: "riversend", thumb: "./joy_woods_spots_assets/re_off_1_solarium.jpg", note: "从红木林沿河往西约 25 分钟。预报周六海边偏多云但干爽（雨 14~16%），15:00 出发前看一眼云层再决定；怕吹风可 16:30 进 River's End 酒吧（(707) 865-2484）。" },
+          { time: "17:40", title: "Dawn Ranch 烤壁炉 & 晚餐", tag: "17:00 后开门", wx: "约 8~10°C · 夜间偏冷", spotId: "dawnranch", thumb: "./joy_woods_spots_assets/dawn_off_3_fireplace_day.jpg", note: "看完日落往回开约 20~25 分钟（无路灯山路慢开）。官网写周六晚间 Lounge 与晚餐 17:00 开门，进室内烤壁炉喝一杯单点或吃预订晚餐（天已黑无白天自然光，订固定套餐记得备注去蛋）。" },
+          { time: "20:00", title: "回木屋夜宵与聊天", tag: "回程约 20 分", wx: "约 5~7°C · 夜间偏冷", cabin: true, spotId: "joy_woods", note: "顺手把周日退房要带的大件行李和画具先理好一半，周日早上更从容。" }
+        ]
+      },
+      daylight: {
+        id: "daylight",
+        label: "备选 · 红木 + 壁炉（不看海）",
+        title: "红木林 · Dawn Ranch 壁炉",
+        driveSummary: "约 50 分",
+        cabinHours: "上午 + 晚间大块宅屋",
+        summary: "13:30 红木林 · 傍晚 Dawn Ranch（两处隔 5 分）",
+        outfit: "薄打底 + 毛衣/抓绒 + 保暖外套 + 好走平底鞋（若海边云太厚或不想跑海边，切这套最省力）。",
+        stops: [
+          { time: "10:00", title: "自然醒 · 屋里吃早饭喝茶", tag: "不赶路", wx: "室外约 6~10°C · 室内暖气", cabin: true, spotId: "joy_woods", note: "慢慢吃早餐、在木屋聊天或画画。" },
+          { time: "11:15", title: "Wild Flour 面包或门口散步", tag: "约 6~8 分", wx: "约 10~14°C · 多云", spotId: "occidental_village", thumb: "./joy_woods_spots_assets/occ_wf_oven.jpg", note: "可选去 Freestone 买柴火酸面包（偏好现金），不想动就在木屋继续放空。" },
+          { time: "13:30", title: "Armstrong 千年红木森林", tag: "约 25 分", wx: "约 11~14°C · 树荫偏凉", spotId: "armstrong", note: "走平缓 Pioneer Trail 约 1~1.5 小时，和 Dawn Ranch 只隔 5 分钟。" },
+          { time: "16:30", title: "Dawn Ranch 烤壁炉 & 晚餐", tag: "约 5 分", wx: "约 8~11°C · 夜间降温", hard: true, spotId: "dawnranch", thumb: "./joy_woods_spots_assets/dawn_off_3_fireplace_day.jpg", note: "出发前致电 (707) 869-2023 确认当天是 16:00 还是 17:00 开门；如果 16:00 开放还能赶上 16:53 前的自然光。" },
+          { time: "19:00", title: "回木屋夜宵画画", tag: "回程约 20 分", wx: "约 6~8°C", cabin: true, spotId: "joy_woods", note: "全天总车程只要约 50 分钟。" }
+        ]
+      },
       cozy: {
         id: "cozy",
         label: "最宅 · 门口 8 分",
         title: "红木林 · 宅屋画画",
         driveSummary: "约 25 分",
         cabinHours: "11:00 后宅屋白天 4.5 小时",
+        summary: "门口买面包 + 古红木林 · 全天宅木屋",
+        outfit: "暖和居家服 + 厚袜子，出门套一件保暖外套即可。",
         stops: [
-          { time: "10:00", title: "自然醒 · 屋里吃早饭", tag: "11:00 出门", cabin: true, spotId: "joy_woods", note: "吃周五买好的早餐、喝咖啡慢慢洗漱，10:30~11:00 收拾完再出门。" },
-          { time: "11:00", title: "Wild Flour 买面包", tag: "约 8 分", spotId: "occidental_village", thumb: "./joy_woods_spots_assets/occ_wf_oven.jpg", note: "开到 18:00（12/22 起冬休，这周末照常开）。买热柴火酸面包带回木屋，偏好现金。" },
-          { time: "11:30", title: "Grove of Old Trees（可选）", tag: "约 6 分", spotId: "occidental_village", thumb: "./joy_woods_spots_assets/occ_grove_1.jpg", note: "人少安静的老红木平缓步道（车位极少且禁路边停）；不想走直接买完面包回木屋。" },
-          { time: "12:15", title: "宅木屋晒天窗 · 画色粉", tag: "核心 4.5 小时", cabin: true, spotId: "joy_woods", note: "把周六晴天最舒服的一整段午后光线留给木屋本身：吃面包喝茶、画色粉、聊天放空到 16:53 日落。" },
-          { time: "17:30", title: "Hazel 晚餐或买回木屋", tag: "约 5 分", spotId: "occidental_village", thumb: "./joy_woods_spots_assets/occ_hazel_int.jpg", note: "Hazel 17:00~21:00 建议 Tock 订位（烤孢子甘蓝记得备注去蛋）；也可在屋里吃继续桌游。" }
+          { time: "10:00", title: "自然醒 · 屋里吃早饭", tag: "11:00 出门", wx: "室外约 6~10°C · 室内暖气", cabin: true, spotId: "joy_woods", note: "吃周五买好的早餐、喝热茶慢慢洗漱，10:30~11:00 收拾完再出门。" },
+          { time: "11:00", title: "Wild Flour 买面包", tag: "约 8 分", wx: "约 10~13°C · 多云", spotId: "occidental_village", thumb: "./joy_woods_spots_assets/occ_wf_oven.jpg", note: "开到 18:00（12/22 起冬休，这周末照常开）。买热柴火酸面包带回木屋，偏好现金。" },
+          { time: "11:30", title: "Grove of Old Trees（可选）", tag: "约 6 分", wx: "约 11~14°C · 树荫偏凉", spotId: "occidental_village", thumb: "./joy_woods_spots_assets/occ_grove_1.jpg", note: "人少安静的老红木平缓步道（车位极少且禁路边停）；不想走直接买完面包回木屋。" },
+          { time: "12:15", title: "宅木屋晒天窗 · 画色粉", tag: "核心 4.5 小时", wx: "室内暖气 20~22°C", cabin: true, spotId: "joy_woods", note: "把整个午后留给木屋本身：吃面包喝茶、画色粉、聊天放空到 16:53 日落。" },
+          { time: "17:30", title: "Khom Loi 泰餐或屋里吃", tag: "约 15 分", wx: "约 7~9°C", spotId: "sebastopol_food", thumb: "./joy_woods_spots_assets/khom_1.webp", note: "Khom Loi（(707) 329-6917，12:00~21:00），也可在屋里继续桌游。" }
         ]
       },
       spa: {
@@ -830,83 +883,64 @@
         title: "宅屋 · 日式酵素浴",
         driveSummary: "约 30 分",
         cabinHours: "11:00 后宅屋白天 3.0 小时",
+        summary: "上午宅屋画画 · 下午 Osmosis 酵素浴",
+        outfit: "宽松好穿脱的毛衣/外套 + 好穿的鞋（做完酵素浴会大量出汗，记得带备用袜子或内搭，庭院漫步约 11~13°C 披外套）。",
         stops: [
-          { time: "10:00", title: "自然醒 · 慢慢洗漱", tag: "11:00 出门", cabin: true, spotId: "joy_woods", note: "在屋里吃周五备好的简单早餐，约 11:00 出门。" },
-          { time: "11:00", title: "Wild Flour 买早午餐", tag: "约 8 分", spotId: "occidental_village", thumb: "./joy_woods_spots_assets/occ_wf_oven.jpg", note: "买热面包带回木屋当早午餐（开到 18:00，不急）。" },
-          { time: "11:30", title: "木屋晒天窗 · 画色粉", tag: "核心 3 小时", cabin: true, spotId: "joy_woods", note: "趁午间采光好，4 人画完画再去泡汤。" },
-          { time: "14:45", title: "Osmosis 日式雪松酵素浴", tag: "需立刻电话约", hard: true, spotId: "osmosis", note: "54~66°C 埋浴 20 分钟 + 枯山水庭院喝茶。开到 21:00，周六 $130，须填表或致电预约。" },
-          { time: "17:00", title: "回木屋休息 · 晚餐桌游", tag: "8 分钟回程", cabin: true, spotId: "joy_woods", note: "顺路在 Altamont 买烤鸡沙拉（19:30 关），或晚上去镇上 Hazel 吃。" }
-        ]
-      },
-      redwood: {
-        id: "redwood",
-        label: "红木 + Lodge · 20 分",
-        title: "红木林 · 午后回屋画画",
-        driveSummary: "约 50 分",
-        cabinHours: "11:00 后宅屋白天 3.5 小时",
-        stops: [
-          { time: "10:00", title: "自然醒 · 准时出门", tag: "11:00 出发", cabin: true, spotId: "joy_woods", note: "若想赶 Dawn Ranch Brunch（12:00 截单），11:00 需直奔那里；不想赶可直接跳去红木林。" },
-          { time: "11:20", title: "Dawn Ranch 咖啡或 Brunch", tag: "12:00 截单", hard: true, spotId: "dawnranch", note: "先吃再逛避免错过 Brunch；出发前致电 (707) 869-2023 确认当周开放。不想赶就改去 Sonoma Pizza。" },
-          { time: "12:30", title: "Armstrong 红木森林", tag: "约 5 分", spotId: "armstrong", note: "走平缓 Pioneer Trail 约 45~60 分钟，车进 $10 或园外免费走入，严禁采蘑菇。" },
-          { time: "13:45", title: "回木屋晒天窗 · 画色粉", tag: "核心 3.5 小时", cabin: true, spotId: "joy_woods", note: "把整个下午留给木屋，喝茶、画色粉、听歌到日落。" },
-          { time: "18:00", title: "Sonoma Pizza 或 Hazel", tag: "顺路 12 分", spotId: "dawnranch", noThumb: true, note: "Forestville 的 Sonoma Pizza Co. 每日 11:00~20:00（厨房约 19:45 截单）。" }
-        ]
-      },
-      coast: {
-        id: "coast",
-        label: "宅屋 + 看海 · 27 分",
-        title: "宅屋 · 下午海边日落",
-        driveSummary: "约 1 小时",
-        cabinHours: "11:00 后宅屋白天 3.0 小时",
-        stops: [
-          { time: "10:00", title: "自然醒 · 屋里吃早饭", tag: "11:00 出门", cabin: true, spotId: "joy_woods", note: "吃周五买好的早餐，10:30~11:00 洗漱收拾完再动身。" },
-          { time: "11:00", title: "Wild Flour 买面包", tag: "约 8 分", spotId: "occidental_village", thumb: "./joy_woods_spots_assets/occ_wf_oven.jpg", note: "带回木屋当早午餐（想吃 Bodega 蟹肉包注意 11:00 后开始排队）。" },
-          { time: "11:30", title: "木屋晒天窗 · 画色粉", tag: "核心 3 小时", cabin: true, spotId: "joy_woods", note: "先充分享受木屋与好光线，下午再轻装出发看海。" },
-          { time: "15:00", title: "Bodega Head 悬崖看海落日", tag: "16:53 日落", hard: true, spotId: "bodega_bay", note: "免费停车，12 月起可远眺灰鲸；海风大记得带防风外套与围巾。" },
-          { time: "17:30", title: "Sebastopol 或 Hazel 晚餐", tag: "约 15~25 分", spotId: "sebastopol_food", note: "Khom Loi 建议 Resy 订位，或直接回 Occidental 吃 Hazel。" }
+          { time: "10:00", title: "自然醒 · 慢慢洗漱", tag: "11:00 出门", wx: "室外约 6~10°C", cabin: true, spotId: "joy_woods", note: "在屋里吃周五备好的简单早餐，约 11:00 出门。" },
+          { time: "11:00", title: "Wild Flour 买早午餐", tag: "约 8 分", wx: "约 10~13°C", spotId: "occidental_village", thumb: "./joy_woods_spots_assets/occ_wf_oven.jpg", note: "买热面包带回木屋当早午餐（开到 18:00，不急）。" },
+          { time: "11:30", title: "木屋晒天窗 · 画色粉", tag: "核心 3 小时", wx: "室内暖气", cabin: true, spotId: "joy_woods", note: "趁午间采光好，4 人画完画再去。" },
+          { time: "14:45", title: "Osmosis 日式雪松酵素浴", tag: "须电话确认", wx: "庭院约 11~13°C · 室内 54~66°C", hard: true, spotId: "osmosis", note: "埋浴 20 分钟 + 枯山水庭院喝茶。开到 21:00，周六 $130（若改订 70 分钟按摩 $230 同样可免费逛庭院），48 小时内须致电 (707) 823-8231。" },
+          { time: "17:00", title: "回木屋休息 · 晚餐桌游", tag: "回程约 8 分", wx: "约 7~9°C", cabin: true, spotId: "joy_woods", note: "顺路在 Altamont 买烤鸡沙拉（19:30 关），或去 Sebastopol 吃 Khom Loi / Ramen Gaijin。" }
         ]
       }
     };
 
     const SUN_PRESETS = {
-      marin: {
-        id: "marin",
-        label: "Sebastopol → Marin",
-        driveSummary: "顺路返程",
+      healdsburg: {
+        id: "healdsburg",
+        label: "主推 · Healdsburg 全室内",
+        title: "Healdsburg 圣诞市集",
+        driveSummary: "约 38 分+",
+        summary: "10:00 退房 · Healdsburg 全室内 · 顺路 Marin",
+        outfit: "防泼水/防水外套 + 毛衣 + 折叠伞 + 不怕沾水的鞋。预报周日 Healdsburg 午前至中午起有小雨（4~13°C），今天逛的几乎全是室内空间，注意好穿脱。",
         stops: [
-          { time: "08:30", title: "起床洗漱 · 收拾行李", tag: "唯一早起", hard: true, cabin: true, spotId: "joy_woods", note: "周日 10:00 固定退房，4 人错峰洗漱收拾；建议周六晚先把画具和大部分行李收好。" },
-          { time: "10:00", title: "Joy Woods 固定退房", tag: "不可延迟", hard: true, cabin: true, spotId: "joy_woods", note: "启动洗碗机、垃圾扣紧放车道顶室外桶（防浣熊）、别拆床单。" },
-          { time: "10:15", title: "Sebastopol 喝咖啡逛书店", tag: "约 15 分", spotId: "sebastopol_town", thumb: "./joy_woods_spots_assets/retro_2.jpg", note: "Retrograde（07~16）或 Sarmentine（07:30~16）买咖啡吃早饭，顺便逛 Copperfield's 书店。" },
-          { time: "11:00", title: "HEAD WEST 压轴市集", tag: "仅周日 12/20", hard: true, spotId: "sebastopol_town", thumb: "./joy_woods_spots_assets/barlow_2.jpg", note: "The Barlow 11:00~16:00，刚好大家彻底清醒，趁午后雨前逛最舒服。" },
-          { time: "12:30", title: "Sebastopol 午饭", tag: "同镇步行", spotId: "sebastopol_food", note: "Khom Loi（12:00 开）、Sushi Koshō 或 Ramen Gaijin（周日均开）；避开 Handline。" },
-          { time: "14:30", title: "Marin Country Mart 收尾", tag: "US-101 必经", spotId: "marinmart", note: "小红书补搜避雷仍 8/8 好评！逛 Hero Shop / DÔEN / 吃生蚝，逛完直接回南湾。" }
+          { time: "08:30", title: "起床洗漱 · 收拾行李", tag: "唯一早起", wx: "室外约 4~7°C", hard: true, cabin: true, spotId: "joy_woods", note: "周日 10:00 固定退房，4 人错峰洗漱收拾；建议周六晚先把画具和大部分行李收好。" },
+          { time: "10:00", title: "Joy Woods 固定退房", tag: "不可延迟", wx: "约 7~9°C · 阴", hard: true, cabin: true, spotId: "joy_woods", note: "启动洗碗机、垃圾扣紧放车道顶室外桶（防浣熊）、别拆床单。" },
+          { time: "10:40", title: "Healdsburg 圣诞广场 & 小店", tag: "约 38 分", wx: "约 9~12°C · 转阴", spotId: "healdsburg", note: "广场周边步行逛 Levin & Company 书店、画廊、Yasuko 古董和服店；Marine Layer Wines 极简品酒室 11:30 开门（$40/人品鉴或单杯，欢迎 walk-in，周末 4 人建议 Tock）。" },
+          { time: "11:00", title: "Healdsburg Bazaar 圣诞市集", tag: "全室内限定", wx: "室内暖和 · 约 11~13°C", hard: true, spotId: "healdsburg", note: "仅 12/19~20 11:00~16:00（Grant Street Pavilion，55 W. Grant St.），免费入场，65+ 独立手作摊位与拍照亭，全室内完全不怕下雨。" },
+          { time: "12:15", title: "Troubadour 午饭 · 三明治", tag: "免预约", wx: "约 11~13°C · 可能有雨", spotId: "healdsburg", thumb: "./joy_woods_xhs_assets/ov_w7b1_n05_16.webp", note: "就在广场 381 号！周日白天 09:00~15:00 仅 Walk-in，吃三明治与酸面包。隔壁 Quail & Condor 也可顺手买面包（避开含蛋款）。" },
+          { time: "14:00", title: "Marin Country Mart 顺路彩蛋", tag: "101 必经", wx: "约 12~16°C · 阴有小雨", spotId: "marinmart", note: "沿 US-101 往南约 55~70 分钟即达，回南湾几乎零绕路！有精力就逛 DÔEN / Jenni Kayne / Heath Ceramics 或喝咖啡，累了直接跳过回南湾。" }
         ]
       },
-      petaluma: {
-        id: "petaluma",
-        label: "Sebastopol → Petaluma",
-        driveSummary: "顺路 40 分钟",
+      marin: {
+        id: "marin",
+        label: "省力 · 零绕路直奔 Marin",
+        title: "Sebastopol · Marin 顺路回南湾",
+        driveSummary: "零回头路",
+        summary: "10:00 退房 · Sebastopol · Marin 回南湾",
+        outfit: "防泼水/防水外套 + 毛衣 + 折叠伞 + 耐湿平底鞋。Sebastopol 市集为户外，遇雨直接转室内或直奔 Marin。",
         stops: [
-          { time: "08:30", title: "起床洗漱 · 收拾行李", tag: "唯一早起", hard: true, cabin: true, spotId: "joy_woods", note: "周日 10:00 固定退房，4 人错峰洗漱收拾；建议周六晚先把行李画具收好。" },
-          { time: "10:00", title: "Joy Woods 固定退房", tag: "不可延迟", hard: true, cabin: true, spotId: "joy_woods", note: "启动洗碗机、垃圾放车道顶室外桶、别拆床单。" },
-          { time: "10:30", title: "The Barlow 喝咖啡 · 逛市集", tag: "约 15 分", spotId: "sebastopol_town", thumb: "./joy_woods_spots_assets/barlow_2.jpg", note: "10:30 先买咖啡吃早饭，11:00 HEAD WEST 市集开市。" },
-          { time: "12:45", title: "Petaluma 复古古董小镇", tag: "约 25 分", spotId: "petaluma", note: "Della Fattoria 开到 14:00（注意避蛋）；注意 Table Culture Provisions 周日公休。" }
+          { time: "08:30", title: "起床洗漱 · 收拾行李", tag: "唯一早起", wx: "室外约 4~7°C", hard: true, cabin: true, spotId: "joy_woods", note: "周日 10:00 固定退房，4 人错峰洗漱收拾。" },
+          { time: "10:00", title: "Joy Woods 固定退房", tag: "不可延迟", wx: "约 7~9°C · 阴", hard: true, cabin: true, spotId: "joy_woods", note: "启动洗碗机、垃圾扣紧放车道顶室外桶（防浣熊）、别拆床单。" },
+          { time: "10:15", title: "Sebastopol 农夫市集 / 咖啡", tag: "约 15 分", wx: "约 9~12°C · 多云", spotId: "sebastopol_town", thumb: "./joy_woods_spots_assets/retro_2.jpg", note: "若没下雨可逛周日农夫市集、The Barlow 与 11:00 HEAD WEST 收官手作市集（户外遇雨查公告）；下雨直接进 Retrograde 喝咖啡或跳过南下。" },
+          { time: "12:00", title: "Khom Loi / Ramen Gaijin（可选）", tag: "同镇顺路", wx: "约 11~13°C · 可能有雨", spotId: "sebastopol_food", thumb: "./joy_woods_spots_assets/khom_1.webp", note: "Khom Loi（12:00~21:00）或 Ramen Gaijin（拉面记得去溏心蛋）；也可留着肚子去 Marin 吃。" },
+          { time: "13:30", title: "Marin Country Mart 收尾", tag: "US-101 必经", wx: "约 12~16°C · 阴有小雨", spotId: "marinmart", note: "比去 Healdsburg 少开约 45 分钟回头路！逛完精品买手店直接回南湾。" }
         ]
       }
     };
 
     const FRI_STOPS = [
-      { time: "14:00", title: "南湾出发", tag: "约 2~2.5 小时", note: "周五下午易堵车，尽量赶在 16:53 日落前进山（记得先下好离线地图）。" },
-      { time: "16:00", title: "镇上有网处截屏密码", tag: "必做", hard: true, spotId: "sebastopol_town", note: "门锁 4 位密码 16:00 才解锁，进了 Joy Rd 树林几乎无信号，务必先在 Sebastopol 或 Occidental 截屏。" },
-      { time: "16:15", title: "Altamont 杂货店补给", tag: "距木屋 4 分", spotId: "occidental_village", thumb: "./joy_woods_spots_assets/altamont_1.jpg", note: "周五六 09:00~19:30。买烤鸡、沙拉、饮料，并顺手买周六早上的简单早餐和周日路上干粮。" },
-      { time: "16:30", title: "入住 Joy Woods 木屋", tag: "16:00 起", cabin: true, spotId: "joy_woods", note: "打开楼梯旁北墙 Nest 暖气（建议 20~22°C）、趁天光分房，连 Wi-Fi 并开 Wi-Fi Calling。" },
-      { time: "18:30", title: "木屋晚餐与桌游夜", tag: "宅屋开启", cabin: true, spotId: "joy_woods", note: "提醒：屋里壁炉、木炉与蜡烛全部禁用，别白买木柴和香薰蜡烛。" }
+      { time: "14:00", title: "南湾出发", tag: "约 2~2.5 小时", wx: "沿途约 13~16°C · 多云间晴", note: "周五下午易堵车，尽量赶在 16:53 日落前进山（提前下好离线地图）。" },
+      { time: "16:00", title: "确认地址与门锁码", tag: "必做", wx: "约 10~12°C", hard: true, spotId: "sebastopol_town", note: "进山树林信号极弱，请在镇上有网处提前存好精确地址、离线地图与 Airbnb 订单页门锁码。" },
+      { time: "16:15", title: "Altamont 杂货店补给", tag: "距木屋 4 分", wx: "约 9~11°C", spotId: "occidental_village", thumb: "./joy_woods_spots_assets/altamont_1.jpg", note: "周五六 09:00~19:30。买烤鸡、沙拉、饮料，补齐周六早餐与夜宵（不吃蛋注意挑无蛋款）。" },
+      { time: "16:30", title: "入住 Joy Woods 木屋", tag: "16:00 起", wx: "室内暖气 · 室外约 8~10°C", cabin: true, spotId: "joy_woods", note: "打开楼梯旁北墙 Nest 暖气（整栋都能吹暖，无需用壁炉），连 Wi-Fi 并开 Wi-Fi Calling。" },
+      { time: "18:30", title: "Khom Loi 泰餐或木屋晚餐", tag: "可选 15 分", wx: "约 5~7°C · 夜间偏冷", spotId: "sebastopol_food", thumb: "./joy_woods_spots_assets/khom_1.webp", note: "不想自己做可去 Sebastopol 吃入围的 Khom Loi（12:00~21:00，致电 (707) 329-6917 订位或买外卖）。提醒：屋里壁炉、木炉与蜡烛禁用。" }
     ];
 
     const PACK_GROUPS = [
-      { title: "宅木屋核心", items: ["色粉画具与画纸", "4 人桌游与扑克", "眼罩（两间卧室无遮光帘）", "居家舒服袜子与睡衣", "充电宝与充电线", "蓝牙小音箱（可选）"] },
-      { title: "穿搭与天气（4~16°C）", items: ["防风外套与围巾（看海风大）", "保暖毛衣或抓绒", "晴雨伞（周日下午雨 35~40%）", "好走耐脏的平底鞋"] },
-      { title: "吃喝与出行", items: ["晕车药（1 号公路弯多）", "保温杯与喜欢的茶叶/咖啡", "无蛋小零食与路上干粮", "泳衣（若去温泉）", "身份证件与驾照"] }
+      { title: "宅木屋核心", items: ["色粉画具、画纸与一次性桌布/湿巾（湿巾勿冲马桶）", "4 人桌游与扑克", "眼罩（两间卧室无遮光帘）", "厚袜子、室内拖鞋与暖和居家服", "充电宝与充电线", "蓝牙小音箱（可选）"] },
+      { title: "穿搭与天气（4~17°C）", items: ["薄打底 + 保暖毛衣或抓绒（洋葱式穿搭）", "防风外套与围巾（周六海边日落约 10~12°C）", "防泼水/防水外套（周日有小雨）", "折叠晴雨伞（周日午前/午后小雨）", "好走耐湿的平底鞋或运动鞋"] },
+      { title: "吃喝与出行", items: ["晕车药（山路与 1 号公路弯多）", "保温杯与喜欢的茶叶/豆浆粉/咖啡", "无蛋早饭主食、夜宵与车上小零食", "少量现金（Wild Flour 偏好现金）", "润唇膏与护手霜", "身份证件与驾照"] }
     ];
 
     const BOOKINGS = [
@@ -914,32 +948,32 @@
         { k: "入住", v: "周五 12/18 · 16:00 后" },
         { k: "退房", v: "周日 12/20 · 10:00 固定" },
         { k: "区域与车位", v: "Occidental（私人车道可停 4 车）", wide: true },
-        { k: "精确地址与密码", v: "为保护隐私未写入公开网页，请以你自己的 Airbnb 站内指南为准", wide: true }
+        { k: "精确地址与密码", v: "为保护隐私未写入公开网页，请以你自己的 Airbnb 订单页指南为准", wide: true }
       ]},
-      { status: "warn", badge: "若去须立刻约", title: "Osmosis 日式酵素浴", copyLabel: "复制电话", copyVal: "(707) 823-8231", cells: [
-        { k: "车程", v: "约 8 分钟（Freestone）" },
-        { k: "参考价", v: "周五 $120 / 周六日 $130" },
-        { k: "预约方式", v: "官网自助不含酵素浴，须填表或致电 (707) 823-8231（48h 内口头确认卡号）", wide: true }
-      ]},
-      { status: "warn", badge: "建议出发前确认", title: "Dawn Ranch · The Lodge", copyLabel: "复制电话", copyVal: "(707) 869-2023", cells: [
-        { k: "车程", v: "约 20 分钟（Guerneville）" },
-        { k: "参考时段", v: "周末 Brunch 08:00~12:00" },
-        { k: "说明", v: "餐厅独立页主打晚餐（含费约 $216/人），出发前建议致电确认当周 Brunch", wide: true }
-      ]},
-      { status: "warn", badge: "想吃建议订位", title: "Hazel（Occidental）", copyLabel: "复制名称", copyVal: "Hazel Occidental Tock", cells: [
-        { k: "车程", v: "约 5 分钟（门口镇上）" },
-        { k: "营业", v: "周三到日 17:00~21:00" },
-        { k: "备注", v: "建议 Tock 订位；烤孢子甘蓝默认含蛋，点单请备注去蛋", wide: true }
-      ]},
-      { status: "warn", badge: "想吃建议订位", title: "Khom Loi（Sebastopol）", copyLabel: "复制名称", copyVal: "Khom Loi Sebastopol Resy", cells: [
+      { status: "warn", badge: "周五晚想吃建议致电", title: "Khom Loi（Sebastopol）", copyLabel: "复制电话", copyVal: "(707) 329-6917", cells: [
         { k: "车程", v: "约 15 分钟" },
-        { k: "营业", v: "周五到日 12:00~21:00" },
-        { k: "备注", v: "Resy 订位（支持 Amex 餐厅额度），开放厨房略吸油烟", wide: true }
+        { k: "营业", v: "五~日 12:00~21:00（HH 15~17）" },
+        { k: "预约提醒", v: "近期 Resy 网页偶发故障，4 人建议直接致电 (707) 329-6917 订位或买外卖", wide: true }
       ]},
-      { status: "warn", badge: "若去须电话确认", title: "River's End（Jenner）", copyLabel: "复制名称", copyVal: "River's End Jenner Resy", cells: [
-        { k: "车程", v: "约 26 分钟" },
-        { k: "建议时段", v: "午餐或 16:30 酒吧日落" },
-        { k: "备注", v: "Resy 最多订 4 人，须提前 24~48 小时电话确认", wide: true }
+      { status: "warn", badge: "周六 17:40 · 建议先确认", title: "Dawn Ranch · The Lodge", copyLabel: "复制电话", copyVal: "(707) 869-2023", cells: [
+        { k: "车程", v: "约 20 分钟（Guerneville）" },
+        { k: "周六晚间", v: "官网写 17:00~20:30（另可问 16:00 HH）" },
+        { k: "预约提醒", v: "走 OpenTable 或致电 (707) 869-2023。正餐套餐含费约 $216/人须提前备注去蛋；Lounge 吧台单点更易避蛋", wide: true }
+      ]},
+      { status: "ok", badge: "周日白天免预约", title: "Troubadour（Healdsburg）", copyLabel: "复制电话", copyVal: "(707) 756-3972", cells: [
+        { k: "车程", v: "约 38 分钟（广场 381 号）" },
+        { k: "白天三明治", v: "周六日 09:00~15:00（仅 Walk-in）" },
+        { k: "备注", v: "就在 Yasuko 古董和服店隔壁；若改吃晚间米一套餐须提前致电 (707) 756-3972 预订", wide: true }
+      ]},
+      { status: "warn", badge: "若去须立刻致电", title: "Osmosis 日式酵素浴", copyLabel: "复制电话", copyVal: "(707) 823-8231", cells: [
+        { k: "车程", v: "约 8 分钟（Freestone）" },
+        { k: "参考价", v: "周六日酵素浴 $130 / 按摩 $230" },
+        { k: "预约方式", v: "48 小时内须致电 (707) 823-8231 确认空位（每日 09:00~21:00）", wide: true }
+      ]},
+      { status: "warn", badge: "看日落备选酒吧", title: "River's End（Jenner）", copyLabel: "复制电话", copyVal: "(707) 865-2484", cells: [
+        { k: "车程", v: "约 26 分钟（悬崖入海口）" },
+        { k: "酒吧开门", v: "周六 16:30（日落 16:53）" },
+        { k: "备注", v: "海边风大或太冷时的室内看日落备选，出发前可致电 (707) 865-2484 确认", wide: true }
       ]}
     ];
 
@@ -952,8 +986,8 @@
     const defaultState = {
       tab: "trips",
       openDay: null,
-      satPreset: "cozy",
-      sunPreset: "marin",
+      satPreset: "sunset",
+      sunPreset: "healdsburg",
       extraStops: { fri: [], sat: [], sun: [] },
       expCat: "play",
       expFilter: "near",
@@ -971,7 +1005,13 @@
       try { const v = JSON.parse(localStorage.getItem(key) || "null"); return v ? v : fallback; }
       catch { return fallback; }
     }
-    const state = Object.assign({}, defaultState, loadJSON(APP_KEY, {}));
+    const savedV7 = loadJSON(APP_KEY, null);
+    const savedPrev = !savedV7 ? loadJSON(PREV_APP_KEY, null) : null;
+    const state = Object.assign({}, defaultState, savedV7 || {});
+    if (savedPrev) {
+      if (savedPrev.packed) state.packed = savedPrev.packed;
+      if (savedPrev.customPack) state.customPack = savedPrev.customPack;
+    }
     state.extraStops = Object.assign({ fri: [], sat: [], sun: [] }, state.extraStops || {});
     const picks = loadJSON(PICKS_KEY, {});
     function saveState() { try { localStorage.setItem(APP_KEY, JSON.stringify(state)); } catch {} }
@@ -1015,8 +1055,8 @@
     function getDayStops(dayKey) {
       let base = [];
       if (dayKey === "fri") base = FRI_STOPS;
-      else if (dayKey === "sat") base = (SAT_PRESETS[state.satPreset] || SAT_PRESETS.cozy).stops;
-      else base = (SUN_PRESETS[state.sunPreset] || SUN_PRESETS.marin).stops;
+      else if (dayKey === "sat") base = (SAT_PRESETS[state.satPreset] || SAT_PRESETS.sunset).stops;
+      else base = (SUN_PRESETS[state.sunPreset] || SUN_PRESETS.healdsburg).stops;
       const extras = (state.extraStops[dayKey] || []).map((id, idx) => {
         const sp = SPOT_MAP[id];
         if (sp) return { time: "加选", title: sp.name, tag: sp.drive || "", spotId: sp.id, note: sp.zh || "", extraIdx: idx };
@@ -1028,13 +1068,13 @@
     }
 
     function getDayMeta(dayKey) {
-      if (dayKey === "fri") return { key: "fri", num: "DAY 1", date: "12/18 周五", place: "入住", title: "进山入住 · 暖气桌游", drive: "约 2~2.5h", wx: "4~15°C · 雨 5% · 16:53 落", icon: "art/ico_cabin.webp?v=v6", summary: "16:00 截密码 · 16:15 买烤鸡 · 16:30 入住", sub: "进 Joy Rd 前先在镇上截屏门锁码", cabinTag: "16:00 起宅屋" };
+      if (dayKey === "fri") return { key: "fri", num: "DAY 1", date: "12/18 周五", place: "入住", title: "进山入住 · 暖气晚餐", drive: "约 2~2.5h", wx: "4~16°C · 多云间晴 · 16:53 落", outfit: "薄打底 + 毛衣/抓绒 + 保暖外套；傍晚 17:00 后山里降温快，进屋备好厚袜子和室内拖鞋。", icon: "art/ico_cabin.webp?v=v7", summary: "16:15 买补给 · 16:30 入住 · 18:30 Khom Loi 或宅屋", sub: "穿毛衣加保暖外套 · 夜间 4~7°C", cabinTag: "16:00 入住" };
       if (dayKey === "sat") {
-        const p = SAT_PRESETS[state.satPreset] || SAT_PRESETS.cozy;
-        return { key: "sat", num: "DAY 2", date: "12/19 周六", place: "宅屋日", title: p.title, drive: p.driveSummary, wx: "7~16°C · 晴 · 雨 6%", icon: "art/ico_pastel.webp?v=v6", summary: "10:00 自然醒 · 11:00 出门 · 午后大块宅屋", sub: "点开可切 4 套宅屋节奏", cabinTag: p.cabinHours.replace("11:00 后", ""), focus: true };
+        const p = SAT_PRESETS[state.satPreset] || SAT_PRESETS.sunset;
+        return { key: "sat", num: "DAY 2", date: "12/19 周六", place: "日落", title: p.title, drive: p.driveSummary, wx: "木屋 4~16°C · 海边 8~17°C · 多云", outfit: p.outfit, icon: "art/ico_pastel.webp?v=v7", summary: p.summary, sub: "洋葱三层 + 防风外套围巾", cabinTag: "16:53 日落", focus: true };
       }
-      const p = SUN_PRESETS[state.sunPreset] || SUN_PRESETS.marin;
-      return { key: "sun", num: "DAY 3", date: "12/20 周日", place: "回南湾", title: p.label, drive: p.driveSummary, wx: "4~16°C · 午后雨 35~40%", icon: "art/ico_market.webp?v=v6", summary: "08:30 洗漱 · 10:00 退房 · 11:00 市集", sub: "10:00 不可延迟，周六晚先收行李", cabinTag: "10:00 退房" };
+      const p = SUN_PRESETS[state.sunPreset] || SUN_PRESETS.healdsburg;
+      return { key: "sun", num: "DAY 3", date: "12/20 周日", place: "回南湾", title: p.title, drive: p.driveSummary, wx: "4~13°C（Marin 6~16°C）· 可能有雨", outfit: p.outfit, icon: "art/ico_market.webp?v=v7", summary: p.summary, sub: "带防泼水外套 + 折叠伞", cabinTag: "10:00 退房" };
     }
 
     // ==================== RENDER: TRIPS ====================
@@ -1054,6 +1094,7 @@
                 </div>
                 <div class="dc-drive">${esc(m.drive)}</div>
               </div>
+              <div class="dc-wx">${esc(m.wx)}</div>
               <p class="dc-line">${esc(m.summary)}</p>
               <div class="dc-sub">
                 <span>${esc(m.sub)}</span>
@@ -1090,10 +1131,11 @@
       }
 
       const meterHtml = dayKey === "sat"
-        ? `<div class="cabin-meter"><span>${esc((SAT_PRESETS[state.satPreset] || SAT_PRESETS.cozy).cabinHours)}</span><span>${esc(m.drive)}</span></div>`
+        ? `<div class="cabin-meter"><span>${esc((SAT_PRESETS[state.satPreset] || SAT_PRESETS.sunset).cabinHours)}</span><span>${esc(m.drive)}</span></div>`
         : dayKey === "fri"
-          ? `<div class="cabin-meter is-warn"><span>门锁码 16:00 解锁 · 进山无信号</span><span>先截屏</span></div>`
-          : `<div class="cabin-meter is-warn"><span>周日下午雨 35~40% · 14:00 后返程佳</span><span>10:00 退房</span></div>`;
+          ? `<div class="cabin-meter is-warn"><span>进山树林信号弱 · 先存离线地图与地址</span><span>16:00 入住</span></div>`
+          : `<div class="cabin-meter is-warn"><span>周日午前/午后可能有小雨 · 备好雨伞</span><span>10:00 退房</span></div>`;
+      const outfitHtml = m.outfit ? `<div class="outfit-box"><strong>穿搭建议：</strong>${esc(m.outfit)}</div>` : "";
 
       const listHtml = stops.map((st, idx) => {
         const sp = st.spotId && SPOT_MAP[st.spotId];
@@ -1107,6 +1149,7 @@
                 <span class="st-name">${esc(st.title)}</span>
                 <span class="st-tag ${st.hard ? "hard" : ""}">${esc(st.tag)}</span>
               </span>
+              ${st.wx ? `<span class="st-wx">${esc(st.wx)}</span>` : ""}
               <p class="st-note">${esc(st.note)}</p>
             </span>
             ${thumb}
@@ -1130,6 +1173,7 @@
         </div>
         ${presetHtml}
         ${meterHtml}
+        ${outfitHtml}
         <div class="stop-list">${listHtml}</div>
         <div class="dv-actions">
           <button type="button" class="btn-primary accent" id="dayGoMap">在地图看今日路线</button>
@@ -2212,8 +2256,9 @@
       const lines = ["Joy Woods 周末行程（12/18~12/20）"];
       ["fri", "sat", "sun"].forEach(k => {
         const m = getDayMeta(k);
-        lines.push(`\n${m.date} · ${m.title}`);
-        getDayStops(k).forEach(s => lines.push(`  ${s.time} ${s.title}${s.tag ? "（" + s.tag + "）" : ""}`));
+        lines.push(`\n${m.date} · ${m.title}（${m.wx}）`);
+        if (m.outfit) lines.push(`  穿搭：${m.outfit}`);
+        getDayStops(k).forEach(s => lines.push(`  ${s.time} ${s.title}${s.wx ? " [" + s.wx + "]" : ""}${s.tag ? "（" + s.tag + "）" : ""}`));
       });
       const want = [
         ...SPOTS.filter(s => picks[s.id] === "want").map(s => s.name),
@@ -2257,7 +2302,7 @@
     syncOnline();
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("sw.js?v=v6").catch(() => {});
+      navigator.serviceWorker.register("sw.js?v=v7").catch(() => {});
       navigator.serviceWorker.addEventListener("message", e => {
         if (!e.data) return;
         const bar = $("#pwaBar"), txt = $("#pwaTxt"), btn = $("#cacheBtn");
@@ -2288,7 +2333,7 @@
       else if (v === "rank" || v === "all") switchTab("explore");
     }
 
-    fetch("data/spots.json?v=v6")
+    fetch("data/spots.json?v=v7")
       .then(r => r.json())
       .then(data => {
         DATA = data;
